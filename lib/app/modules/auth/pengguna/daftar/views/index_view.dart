@@ -2,8 +2,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../../../core/constants/app_color.dart';
 import '../../../../../../core/constants/app_typography.dart';
+import '../../../../../../core/theme/app_theme_helper.dart';
 import '../../../../../../core/utils/responsive_device/responsive_service.dart';
 import '../../../../../../core/widget/action/app_button.dart';
 import '../../../../../../core/widget/input/app_textfield.dart';
@@ -15,8 +15,10 @@ class IndexDaftarPenggunaView extends GetView<IndexDaftarPenggunaController> {
   const IndexDaftarPenggunaView({super.key});
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
+
     return Scaffold(
-      backgroundColor: AppColor.background,
+      backgroundColor: theme.background,
       resizeToAvoidBottomInset: true,
       body: SafeArea(
         child: GestureDetector(
@@ -43,18 +45,23 @@ class IndexDaftarPenggunaView extends GetView<IndexDaftarPenggunaController> {
                           ),
                         ),
                       ),
+
                       SizedBox(height: Responsive.textFieldSpacing(context)),
+
                       Text(
                         LocaleKeys.register.tr,
+                        textAlign: TextAlign.center,
                         style:
                             AppTypography.title2(
                               fontWeight: AppTypography.bold,
                             ).copyWith(
                               fontSize: Responsive.titleSize(context),
-                              color: AppColor.textPrimary,
+                              color: theme.textPrimary,
                             ),
                       ),
+
                       SizedBox(height: Responsive.sectionSpacing(context)),
+
                       Padding(
                         padding: EdgeInsets.symmetric(
                           horizontal:
@@ -65,11 +72,13 @@ class IndexDaftarPenggunaView extends GetView<IndexDaftarPenggunaController> {
                           textAlign: TextAlign.center,
                           style: AppTypography.bodySmall().copyWith(
                             fontSize: Responsive.descriptionSize(context),
-                            color: AppColor.textSecondary,
+                            color: theme.textSecondary,
                           ),
                         ),
                       ),
+
                       SizedBox(height: Responsive.sectionSpacing(context)),
+
                       AppTextField(
                         controller: controller.namaLengkapController,
                         label: LocaleKeys.fullName.tr,
@@ -79,7 +88,9 @@ class IndexDaftarPenggunaView extends GetView<IndexDaftarPenggunaController> {
                         textInputAction: TextInputAction.next,
                         prefix: const Icon(Icons.person_outline_rounded),
                       ),
+
                       SizedBox(height: Responsive.textFieldSpacing(context)),
+
                       AppTextField(
                         controller: controller.namaPenggunaController,
                         label: LocaleKeys.username.tr,
@@ -89,7 +100,9 @@ class IndexDaftarPenggunaView extends GetView<IndexDaftarPenggunaController> {
                         textInputAction: TextInputAction.next,
                         prefix: const Icon(Icons.person_outline_rounded),
                       ),
+
                       SizedBox(height: Responsive.textFieldSpacing(context)),
+
                       AppTextField(
                         controller: controller.emailController,
                         label: LocaleKeys.email.tr,
@@ -98,7 +111,9 @@ class IndexDaftarPenggunaView extends GetView<IndexDaftarPenggunaController> {
                         validator: controller.validasiEmail,
                         textInputAction: TextInputAction.next,
                       ),
+
                       SizedBox(height: Responsive.textFieldSpacing(context)),
+
                       AppTextField(
                         controller: controller.kataSandiController,
                         label: LocaleKeys.password.tr,
@@ -107,7 +122,9 @@ class IndexDaftarPenggunaView extends GetView<IndexDaftarPenggunaController> {
                         validator: controller.validasiKataSandi,
                         textInputAction: TextInputAction.next,
                       ),
+
                       SizedBox(height: Responsive.textFieldSpacing(context)),
+
                       AppTextField(
                         controller: controller.konfirmasiKataSandiController,
                         label: LocaleKeys.confirmPassword.tr,
@@ -116,9 +133,11 @@ class IndexDaftarPenggunaView extends GetView<IndexDaftarPenggunaController> {
                         validator: controller.validasiKonfirmasiKataSandi,
                         textInputAction: TextInputAction.done,
                       ),
+
                       SizedBox(
                         height: Responsive.sectionSpacing(context) * 1.5,
                       ),
+
                       Obx(() {
                         final isLoading = controller.isLoading.value;
 
@@ -132,13 +151,13 @@ class IndexDaftarPenggunaView extends GetView<IndexDaftarPenggunaController> {
                                 : LocaleKeys.register.tr,
                             onPressed: isLoading
                                 ? null
-                                : () {
-                                    controller.daftarPengguna();
-                                  },
+                                : controller.daftarPengguna,
                           ),
                         );
                       }),
+
                       SizedBox(height: Responsive.textFieldSpacing(context)),
+
                       SizedBox(
                         width: double.infinity,
                         height: Responsive.buttonHeight(context),
@@ -150,7 +169,9 @@ class IndexDaftarPenggunaView extends GetView<IndexDaftarPenggunaController> {
                           },
                         ),
                       ),
+
                       SizedBox(height: Responsive.textFieldSpacing(context)),
+
                       Padding(
                         padding: EdgeInsets.symmetric(
                           horizontal:
@@ -161,20 +182,16 @@ class IndexDaftarPenggunaView extends GetView<IndexDaftarPenggunaController> {
                           text: TextSpan(
                             style: AppTypography.bodySmall().copyWith(
                               fontSize: Responsive.descriptionSize(context),
-                              color: AppColor.primary,
+                              color: theme.textTertiary,
                               fontWeight: AppTypography.semiBold,
                             ),
                             children: [
-                              TextSpan(
-                                text: LocaleKeys.agreeRegister.tr,
-                                style: const TextStyle(
-                                  color: AppColor.textTertiary,
-                                ),
-                              ),
+                              TextSpan(text: LocaleKeys.agreeRegister.tr),
+
                               TextSpan(
                                 text: LocaleKeys.termsAndConditions.tr,
                                 style: AppTypography.bodySmall().copyWith(
-                                  color: AppColor.primary,
+                                  color: theme.primary,
                                   fontWeight: AppTypography.semiBold,
                                 ),
                                 recognizer: TapGestureRecognizer()
@@ -182,16 +199,13 @@ class IndexDaftarPenggunaView extends GetView<IndexDaftarPenggunaController> {
                                     Get.toNamed(Routes.indexSyaratdanKetentuan);
                                   },
                               ),
-                              TextSpan(
-                                text: LocaleKeys.and.tr,
-                                style: const TextStyle(
-                                  color: AppColor.textTertiary,
-                                ),
-                              ),
+
+                              TextSpan(text: LocaleKeys.and.tr),
+
                               TextSpan(
                                 text: LocaleKeys.privacyPolicy.tr,
                                 style: AppTypography.bodySmall().copyWith(
-                                  color: AppColor.primary,
+                                  color: theme.primary,
                                   fontWeight: AppTypography.semiBold,
                                 ),
                                 recognizer: TapGestureRecognizer()
@@ -199,6 +213,7 @@ class IndexDaftarPenggunaView extends GetView<IndexDaftarPenggunaController> {
                                     Get.toNamed(Routes.indexKebijakanPrivasi);
                                   },
                               ),
+
                               const TextSpan(text: '.'),
                             ],
                           ),

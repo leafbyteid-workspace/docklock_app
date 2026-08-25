@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../../../core/constants/app_color.dart';
 import '../../../../../../core/constants/app_typography.dart';
 import '../../../../../../core/errors/app_toast.dart';
+import '../../../../../../core/theme/app_theme_helper.dart';
 import '../../../../../../core/utils/responsive_device/responsive_service.dart';
 import '../../../../../../core/widget/action/app_button.dart';
 import '../../../../../../core/widget/input/app_textfield.dart';
@@ -16,8 +16,10 @@ class IndexMasukPenggunaView extends GetView<IndexMasukPenggunaController> {
   const IndexMasukPenggunaView({super.key});
   @override
   Widget build(BuildContext context) {
+    final theme = context.appTheme;
+
     return Scaffold(
-      backgroundColor: AppColor.background,
+      backgroundColor: theme.background,
       resizeToAvoidBottomInset: true,
       body: SafeArea(
         child: GestureDetector(
@@ -44,7 +46,9 @@ class IndexMasukPenggunaView extends GetView<IndexMasukPenggunaController> {
                           ),
                         ),
                       ),
+
                       SizedBox(height: Responsive.textFieldSpacing(context)),
+
                       Text(
                         LocaleKeys.login.tr,
                         textAlign: TextAlign.center,
@@ -53,10 +57,12 @@ class IndexMasukPenggunaView extends GetView<IndexMasukPenggunaController> {
                               fontWeight: AppTypography.bold,
                             ).copyWith(
                               fontSize: Responsive.titleSize(context),
-                              color: AppColor.textPrimary,
+                              color: theme.textPrimary,
                             ),
                       ),
+
                       SizedBox(height: Responsive.textFieldSpacing(context)),
+
                       Padding(
                         padding: EdgeInsets.symmetric(
                           horizontal:
@@ -67,11 +73,13 @@ class IndexMasukPenggunaView extends GetView<IndexMasukPenggunaController> {
                           textAlign: TextAlign.center,
                           style: AppTypography.bodySmall().copyWith(
                             fontSize: Responsive.descriptionSize(context),
-                            color: AppColor.textSecondary,
+                            color: theme.textSecondary,
                           ),
                         ),
                       ),
+
                       SizedBox(height: Responsive.textFieldSpacing(context)),
+
                       AppTextField(
                         controller: controller.emailController,
                         label: LocaleKeys.email.tr,
@@ -80,7 +88,9 @@ class IndexMasukPenggunaView extends GetView<IndexMasukPenggunaController> {
                         validator: controller.validasiEmail,
                         textInputAction: TextInputAction.next,
                       ),
+
                       SizedBox(height: Responsive.textFieldSpacing(context)),
+
                       AppTextField(
                         controller: controller.kataSandiController,
                         label: LocaleKeys.password.tr,
@@ -89,7 +99,9 @@ class IndexMasukPenggunaView extends GetView<IndexMasukPenggunaController> {
                         validator: controller.validasiKataSandi,
                         textInputAction: TextInputAction.done,
                       ),
+
                       SizedBox(height: Responsive.sectionSpacing(context)),
+
                       Obx(() {
                         final isLoading = controller.isLoading.value;
 
@@ -106,7 +118,9 @@ class IndexMasukPenggunaView extends GetView<IndexMasukPenggunaController> {
                           ),
                         );
                       }),
+
                       SizedBox(height: Responsive.textFieldSpacing(context)),
+
                       SizedBox(
                         height: Responsive.buttonHeight(context),
                         child: AppButton(
@@ -125,7 +139,9 @@ class IndexMasukPenggunaView extends GetView<IndexMasukPenggunaController> {
                           },
                         ),
                       ),
+
                       SizedBox(height: Responsive.sectionSpacing(context)),
+
                       Padding(
                         padding: EdgeInsets.symmetric(
                           horizontal:
@@ -135,12 +151,14 @@ class IndexMasukPenggunaView extends GetView<IndexMasukPenggunaController> {
                           LocaleKeys.copyright.tr,
                           textAlign: TextAlign.center,
                           style: AppTypography.bodySmall().copyWith(
-                            color: AppColor.textSecondary,
+                            color: theme.textSecondary,
                             fontSize: Responsive.descriptionSize(context) - 1,
                           ),
                         ),
                       ),
+
                       SizedBox(height: Responsive.sectionSpacing(context)),
+
                       const TemporaryLanguageDropdown(),
                     ],
                   ),

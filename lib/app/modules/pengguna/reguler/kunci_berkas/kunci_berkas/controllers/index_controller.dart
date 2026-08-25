@@ -16,6 +16,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../../../../core/errors/app_snackbar.dart';
+import '../../../../../../../core/widget/ads/interstitial_ad_service.dart';
 import '../../../../../../../localization/locale_keys.dart';
 import '../../../../../../data/local/isar/models/berkas_model.dart';
 import '../../../../../../data/local/isar/models/riwayat_aktivitas_model.dart';
@@ -48,6 +49,8 @@ class IndexKunciBerkasController extends GetxController {
   final LayananChecksum layananChecksum = const LayananChecksum();
   final LayananSandi layananSandi = const LayananSandi();
 
+  final InterstitialAdService _interstitialAd = InterstitialAdService();
+
   final hasilEnkripsi = Rxn<HasilEnkripsi>();
   final memilihPlatformBerkas = Rxn<PlatformFile>();
   final memilihBerkas = Rxn<File>();
@@ -62,19 +65,23 @@ class IndexKunciBerkasController extends GetxController {
 
   static const int maxFileSize = 100 * 1024 * 1024;
 
+  @override
+  void onInit() {
+    super.onInit();
+
+    _interstitialAd.load();
+  }
+
   Future<void> pilihBerkas() async {
-    final result = await FilePicker.platform.pickFiles(
-      withData: false,
-    );
+    final result = await FilePicker.platform.pickFiles(withData: false);
 
     if (result == null) return;
 
-    memilihBerkas.value = File(
-      result.files.single.path!,
-    );
+    memilihBerkas.value = File(result.files.single.path!);
 
-    namaBerkasController.text =
-        path.basenameWithoutExtension(result.files.single.name);
+    namaBerkasController.text = path.basenameWithoutExtension(
+      result.files.single.name,
+    );
   }
 
   void saatBerkasBerubah(PlatformFile? file) {
@@ -261,17 +268,12 @@ class IndexKunciBerkasController extends GetxController {
       integrityProtected: true,
       encryptedSize: encrypted["cipher"].length,
       originalFileName: path.basename(memilihBerkas.value!.path),
-      mimeType: lookupMimeType(
-            memilihBerkas.value!.path,
-          ) ??
+      mimeType:
+          lookupMimeType(memilihBerkas.value!.path) ??
           "application/octet-stream",
       lastModified: await memilihBerkas.value!.lastModified(),
-      readableSize: formatUkuranBerkas(
-        originalBytes.length,
-      ),
-      passwordHash: layananSandi.kunciHash(
-        keyBytes,
-      ),
+      readableSize: formatUkuranBerkas(originalBytes.length),
+      passwordHash: layananSandi.kunciHash(keyBytes),
     );
   }
 
@@ -282,52 +284,55 @@ class IndexKunciBerkasController extends GetxController {
   }) async {
     final archive = Archive();
 
-    archive.addFile(
-      ArchiveFile.string(
-        "manifest.json",
-        manifest.encode(),
-      ),
-    );
+    archive.addFile(ArchiveFile.string("manifest.json", manifest.encode()));
 
-    archive.addFile(
-      ArchiveFile.string(
-        "metadata.json",
-        metadata.encode(),
-      ),
-    );
+    archive.addFile(ArchiveFile.string("metadata.json", metadata.encode()));
 
     archive.addFile(
       ArchiveFile(
         "cipher.bin",
         encrypted["cipher"].length,
-        Uint8List.fromList(
-          List<int>.from(encrypted["cipher"]),
-        ),
+        Uint8List.fromList(List<int>.from(encrypted["cipher"])),
       ),
     );
-    return Uint8List.fromList(
-      ZipEncoder().encode(archive),
-    );
+    return Uint8List.fromList(ZipEncoder().encode(archive));
   }
 
   Future<File> simpanEnkripsiBerkas(Uint8List bytes) async {
     final folder = await layananPenyimpanan.enkripsiDirektori();
 
-    final output = File(
-      "${folder.path}/${namaBerkasController.text}.dclock",
-    );
+    final output = File("${folder.path}/${namaBerkasController.text}.dclock");
 
     await output.writeAsBytes(bytes);
 
     return output;
   }
 
+  Future<void> _tampilkanIklanDanMulaiEnkripsi() async {
+    await _interstitialAd.show(onFinished: prosesEnkripsiBerkas);
+  }
+
   Future<void> prosesKunciBerkas() async {
     if (!await NetworkGuard.check()) {
       return;
     }
-    if (!validasiDataInput()) return;
-    if (!validasiUkuranBerkas()) return;
+
+    if (!validasiDataInput()) {
+      return;
+    }
+
+    if (!validasiUkuranBerkas()) {
+      return;
+    }
+
+    if (!await validasiPenyimpanan()) {
+      return;
+    }
+
+    await _tampilkanIklanDanMulaiEnkripsi();
+  }
+
+  Future<void> prosesEnkripsiBerkas() async {
     try {
       isEncrypting.value = true;
 
@@ -369,13 +374,9 @@ class IndexKunciBerkasController extends GetxController {
 
       proses.value = 0.9;
 
-      final file = await simpanEnkripsiBerkas(
-        archive,
-      );
+      final file = await simpanEnkripsiBerkas(archive);
 
-      await simpanBasisDataEnkripsi(
-        fileEnkripsi: file,
-      );
+      await simpanBasisDataEnkripsi(fileEnkripsi: file);
 
       hasilEnkripsi.value = HasilEnkripsi(
         file: file,
@@ -387,9 +388,7 @@ class IndexKunciBerkasController extends GetxController {
 
       proses.value = 1;
 
-      AppToast.sukses(
-        title: LocaleKeys.encryptionCompleted.tr,
-      );
+      AppToast.sukses(title: LocaleKeys.encryptionCompleted.tr);
 
       final sesi = await repositoriSesi.dapatkanSesiAktif();
 
@@ -425,16 +424,12 @@ class IndexKunciBerkasController extends GetxController {
     }
   }
 
-  Future<void> simpanBasisDataEnkripsi({
-    required File fileEnkripsi,
-  }) async {
+  Future<void> simpanBasisDataEnkripsi({required File fileEnkripsi}) async {
     final sesi = await repositoriSesi.dapatkanSesiAktif();
 
     if (sesi == null) return;
 
-    final cukup = await StorageChecker.hasEnoughStorage(
-      requiredBytes: 0,
-    );
+    final cukup = await StorageChecker.hasEnoughStorage(requiredBytes: 0);
 
     if (!cukup) {
       await StorageChecker.showStorageFullDialog();
@@ -469,19 +464,13 @@ class IndexKunciBerkasController extends GetxController {
   Future<void> bukaBerkas() async {
     if (hasilEnkripsi.value == null) return;
 
-    await OpenFilex.open(
-      hasilEnkripsi.value!.file.path,
-    );
+    await OpenFilex.open(hasilEnkripsi.value!.file.path);
   }
 
   Future<void> bagikanBerkas() async {
     if (hasilEnkripsi.value == null) return;
 
-    await Share.shareXFiles([
-      XFile(
-        hasilEnkripsi.value!.file.path,
-      )
-    ]);
+    await Share.shareXFiles([XFile(hasilEnkripsi.value!.file.path)]);
   }
 
   Future<void> unduhBerkas() async {
@@ -518,13 +507,7 @@ class IndexKunciBerkasController extends GetxController {
 
   // Helper
   String formatUkuranBerkas(int bytes) {
-    const units = [
-      "B",
-      "KB",
-      "MB",
-      "GB",
-      "TB",
-    ];
+    const units = ["B", "KB", "MB", "GB", "TB"];
 
     double size = bytes.toDouble();
 

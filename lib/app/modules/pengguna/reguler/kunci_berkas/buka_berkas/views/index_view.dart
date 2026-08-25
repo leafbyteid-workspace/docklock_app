@@ -30,9 +30,7 @@ class IndexBukaKunciBerkasView extends GetView<IndexBukaKunciBerkasController> {
               maxWidth: Responsive.pageWidth(context),
             ),
             child: Padding(
-              padding: EdgeInsets.all(
-                Responsive.horizontalPadding(context),
-              ),
+              padding: EdgeInsets.all(Responsive.horizontalPadding(context)),
               child: Column(
                 children: [
                   Expanded(
@@ -69,8 +67,9 @@ class IndexBukaKunciBerkasView extends GetView<IndexBukaKunciBerkasController> {
                                 children: [
                                   _membuatKartuMetadata(context, metadata),
                                   SizedBox(
-                                    height:
-                                        Responsive.textFieldSpacing(context),
+                                    height: Responsive.textFieldSpacing(
+                                      context,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -83,15 +82,15 @@ class IndexBukaKunciBerkasView extends GetView<IndexBukaKunciBerkasController> {
                             required: true,
                             type: AppTextFieldType.password,
                           ),
-                          SizedBox(
-                            height: Responsive.sectionSpacing(context),
+                          SizedBox(height: Responsive.sectionSpacing(context)),
+                          Obx(
+                            () => ProsesDekripsiBar(
+                              isVisible: controller.isDecrypting.value,
+                              progress: controller.proses.value,
+                              title: LocaleKeys.openingFile.tr,
+                              description: LocaleKeys.openingFileDesc.tr,
+                            ),
                           ),
-                          Obx(() => ProsesDekripsiBar(
-                                isVisible: controller.isDecrypting.value,
-                                progress: controller.proses.value,
-                                title: LocaleKeys.openingFile.tr,
-                                description: LocaleKeys.openingFileDesc.tr,
-                              )),
                           Obx(() {
                             final result = controller.hasilDekripsi.value;
 
@@ -120,9 +119,7 @@ class IndexBukaKunciBerkasView extends GetView<IndexBukaKunciBerkasController> {
                       ),
                     ),
                   ),
-                  SizedBox(
-                    height: Responsive.textFieldSpacing(context),
-                  ),
+                  SizedBox(height: Responsive.textFieldSpacing(context)),
                   Obx(() {
                     final decrypting = controller.isDecrypting.value;
 
@@ -135,23 +132,23 @@ class IndexBukaKunciBerkasView extends GetView<IndexBukaKunciBerkasController> {
                         type: decrypting
                             ? AppTipeTombol.primary
                             : finished
-                                ? AppTipeTombol.danger
-                                : AppTipeTombol.primary,
+                            ? AppTipeTombol.danger
+                            : AppTipeTombol.primary,
                         icon: decrypting
                             ? Symbols.progress_activity
                             : finished
-                                ? Symbols.lock_reset
-                                : Symbols.lock_open_right,
+                            ? Symbols.lock_reset
+                            : Symbols.lock_open_right,
                         text: decrypting
                             ? LocaleKeys.opening.tr
                             : finished
-                                ? LocaleKeys.openAnotherFile.tr
-                                : LocaleKeys.unlockFile.tr,
+                            ? LocaleKeys.openAnotherFile.tr
+                            : LocaleKeys.unlockFile.tr,
                         onPressed: decrypting
                             ? null
                             : finished
-                                ? controller.bersihkanFormulir
-                                : controller.prosesDekripsi,
+                            ? controller.bersihkanFormulir
+                            : controller.prosesDekripsiBerkas,
                       ),
                     );
                   }),
@@ -171,15 +168,11 @@ Widget _membuatKartuMetadata(
 ) {
   return Container(
     width: double.infinity,
-    padding: EdgeInsets.all(
-      Responsive.horizontalPadding(context),
-    ),
+    padding: EdgeInsets.all(Responsive.horizontalPadding(context)),
     decoration: BoxDecoration(
       color: context.appTheme.surface,
       borderRadius: BorderRadius.circular(16),
-      border: Border.all(
-        color: context.appTheme.borderSubtle,
-      ),
+      border: Border.all(color: context.appTheme.borderSubtle),
       boxShadow: [
         BoxShadow(
           color: context.appTheme.overlay.withOpacity(.04),
@@ -194,9 +187,7 @@ Widget _membuatKartuMetadata(
         Row(
           children: [
             Container(
-              padding: EdgeInsets.all(
-                Responsive.textFieldSpacing(context) / 2,
-              ),
+              padding: EdgeInsets.all(Responsive.textFieldSpacing(context) / 2),
               decoration: BoxDecoration(
                 color: context.appTheme.primary.withOpacity(.08),
                 shape: BoxShape.circle,
@@ -206,26 +197,18 @@ Widget _membuatKartuMetadata(
                 color: context.appTheme.primary,
               ),
             ),
-            SizedBox(
-              width: Responsive.textFieldSpacing(context),
-            ),
+            SizedBox(width: Responsive.textFieldSpacing(context)),
             Expanded(
               child: Text(
                 LocaleKeys.fileInformation.tr,
-                style: AppTypography.title3(
-                  fontWeight: AppTypography.semiBold,
-                ),
+                style: AppTypography.title3(fontWeight: AppTypography.semiBold),
               ),
             ),
           ],
         ),
-        SizedBox(
-          height: Responsive.textFieldSpacing(context),
-        ),
+        SizedBox(height: Responsive.textFieldSpacing(context)),
         const Divider(),
-        SizedBox(
-          height: Responsive.textFieldSpacing(context),
-        ),
+        SizedBox(height: Responsive.textFieldSpacing(context)),
         _buatMenuInformasi(
           context,
           LocaleKeys.fileName.tr,
@@ -256,11 +239,7 @@ Widget _membuatKartuMetadata(
           metadata.readableSize,
         ),
         const SizedBox(height: 8),
-        _buatMenuInformasi(
-          context,
-          LocaleKeys.fileType.tr,
-          metadata.mimeType,
-        ),
+        _buatMenuInformasi(context, LocaleKeys.fileType.tr, metadata.mimeType),
         const SizedBox(height: 8),
         _buatMenuInformasi(
           context,
@@ -289,9 +268,7 @@ Widget _membuatKartuHasilDekripsi({
     decoration: BoxDecoration(
       color: context.appTheme.surface,
       borderRadius: BorderRadius.circular(16),
-      border: Border.all(
-        color: context.appTheme.borderSubtle,
-      ),
+      border: Border.all(color: context.appTheme.borderSubtle),
       boxShadow: [
         BoxShadow(
           color: context.appTheme.overlay.withOpacity(.04),
@@ -317,26 +294,18 @@ Widget _membuatKartuHasilDekripsi({
                 size: 22,
               ),
             ),
-            SizedBox(
-              width: Responsive.textFieldSpacing(context),
-            ),
+            SizedBox(width: Responsive.textFieldSpacing(context)),
             Expanded(
               child: Text(
                 LocaleKeys.fileOpenedSuccess.tr,
-                style: AppTypography.title3(
-                  fontWeight: AppTypography.semiBold,
-                ),
+                style: AppTypography.title3(fontWeight: AppTypography.semiBold),
               ),
             ),
           ],
         ),
-        SizedBox(
-          height: Responsive.textFieldSpacing(context),
-        ),
+        SizedBox(height: Responsive.textFieldSpacing(context)),
         const Divider(),
-        SizedBox(
-          height: Responsive.textFieldSpacing(context),
-        ),
+        SizedBox(height: Responsive.textFieldSpacing(context)),
         _buatMenuInformasi(
           context,
           LocaleKeys.fileName.tr,
@@ -349,22 +318,14 @@ Widget _membuatKartuHasilDekripsi({
           result.encryptedName,
         ),
         const SizedBox(height: 8),
-        _buatMenuInformasi(
-          context,
-          LocaleKeys.fileSize.tr,
-          result.size,
-        ),
+        _buatMenuInformasi(context, LocaleKeys.fileSize.tr, result.size),
         const SizedBox(height: 8),
         _buatMenuInformasi(
           context,
           LocaleKeys.lockedDate.tr,
-          formatTanggal(
-            result.encryptedAt,
-          ),
+          formatTanggal(result.encryptedAt),
         ),
-        SizedBox(
-          height: Responsive.sectionSpacing(context),
-        ),
+        SizedBox(height: Responsive.sectionSpacing(context)),
         Responsive.useCompactLayout(context)
             ? Column(
                 children: [
@@ -377,9 +338,7 @@ Widget _membuatKartuHasilDekripsi({
                       onPressed: onShare,
                     ),
                   ),
-                  SizedBox(
-                    height: Responsive.textFieldSpacing(context),
-                  ),
+                  SizedBox(height: Responsive.textFieldSpacing(context)),
                   SizedBox(
                     width: double.infinity,
                     child: AppButton(
@@ -401,9 +360,7 @@ Widget _membuatKartuHasilDekripsi({
                       onPressed: onShare,
                     ),
                   ),
-                  SizedBox(
-                    width: Responsive.textFieldSpacing(context),
-                  ),
+                  SizedBox(width: Responsive.textFieldSpacing(context)),
                   Expanded(
                     child: AppButton(
                       text: LocaleKeys.downloadFile.tr,
@@ -419,11 +376,7 @@ Widget _membuatKartuHasilDekripsi({
   );
 }
 
-Widget _buatMenuInformasi(
-  BuildContext context,
-  String label,
-  String value,
-) {
+Widget _buatMenuInformasi(BuildContext context, String label, String value) {
   return Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -447,9 +400,7 @@ Widget _buatMenuInformasi(
           value,
           style: AppTypography.subhead(
             fontWeight: AppTypography.medium,
-          ).copyWith(
-            color: context.appTheme.textPrimary,
-          ),
+          ).copyWith(color: context.appTheme.textPrimary),
         ),
       ),
     ],
@@ -457,9 +408,7 @@ Widget _buatMenuInformasi(
 }
 
 class DekripsiKondisiKosong extends StatelessWidget {
-  const DekripsiKondisiKosong({
-    super.key,
-  });
+  const DekripsiKondisiKosong({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -472,9 +421,7 @@ class DekripsiKondisiKosong extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.appTheme.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: context.appTheme.borderSubtle,
-        ),
+        border: Border.all(color: context.appTheme.borderSubtle),
       ),
       child: Column(
         children: [
@@ -491,14 +438,10 @@ class DekripsiKondisiKosong extends StatelessWidget {
               color: context.appTheme.primary,
             ),
           ),
-          SizedBox(
-            height: Responsive.textFieldSpacing(context),
-          ),
+          SizedBox(height: Responsive.textFieldSpacing(context)),
           Text(
             LocaleKeys.noEncryptedFile.tr,
-            style: AppTypography.title3(
-              fontWeight: AppTypography.semiBold,
-            ),
+            style: AppTypography.title3(fontWeight: AppTypography.semiBold),
           ),
           const SizedBox(height: 8),
           Text(
@@ -542,9 +485,7 @@ class ProsesDekripsiBar extends StatelessWidget {
           : Container(
               key: const ValueKey('decryption_progress'),
               width: double.infinity,
-              padding: EdgeInsets.all(
-                Responsive.horizontalPadding(context),
-              ),
+              padding: EdgeInsets.all(Responsive.horizontalPadding(context)),
               decoration: BoxDecoration(
                 color: theme.colorScheme.surface,
                 borderRadius: BorderRadius.circular(8),
@@ -577,9 +518,7 @@ class ProsesDekripsiBar extends StatelessWidget {
                           size: Responsive.isTablet(context) ? 30 : 25,
                         ),
                       ),
-                      SizedBox(
-                        width: Responsive.textFieldSpacing(context),
-                      ),
+                      SizedBox(width: Responsive.textFieldSpacing(context)),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -596,16 +535,15 @@ class ProsesDekripsiBar extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.onSurface
-                                    .withOpacity(0.6),
+                                color: theme.colorScheme.onSurface.withOpacity(
+                                  0.6,
+                                ),
                               ),
                             ),
                           ],
                         ),
                       ),
-                      SizedBox(
-                        width: Responsive.textFieldSpacing(context),
-                      ),
+                      SizedBox(width: Responsive.textFieldSpacing(context)),
                       Text(
                         '$percentage%',
                         style: theme.textTheme.titleMedium?.copyWith(
@@ -615,26 +553,19 @@ class ProsesDekripsiBar extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(
-                    height: Responsive.sectionSpacing(context),
-                  ),
+                  SizedBox(height: Responsive.sectionSpacing(context)),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(10),
                     child: TweenAnimationBuilder<double>(
-                      tween: Tween<double>(
-                        begin: 0,
-                        end: safeProgress,
-                      ),
+                      tween: Tween<double>(begin: 0, end: safeProgress),
                       duration: const Duration(milliseconds: 350),
                       curve: Curves.easeOutCubic,
                       builder: (context, animatedValue, child) {
                         return LinearProgressIndicator(
                           value: animatedValue,
                           minHeight: 9,
-                          backgroundColor:
-                              theme.colorScheme.primary.withOpacity(
-                            0.10,
-                          ),
+                          backgroundColor: theme.colorScheme.primary
+                              .withOpacity(0.10),
                           valueColor: AlwaysStoppedAnimation<Color>(
                             theme.colorScheme.primary,
                           ),
@@ -642,9 +573,7 @@ class ProsesDekripsiBar extends StatelessWidget {
                       },
                     ),
                   ),
-                  SizedBox(
-                    height: Responsive.textFieldSpacing(context),
-                  ),
+                  SizedBox(height: Responsive.textFieldSpacing(context)),
                   Text(
                     safeProgress >= 1
                         ? LocaleKeys.decryptionCompleted.tr

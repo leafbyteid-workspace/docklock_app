@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../../../../../../core/errors/app_confirmationAlert.dart';
 import '../../../../../../../core/errors/app_snackbar.dart';
 import '../../../../../../../core/errors/app_toast.dart';
+import '../../../../../../../core/widget/ads/interstitial_ad_service.dart';
 import '../../../../../../../localization/locale_keys.dart';
 import '../../../../../../data/local/isar/models/berkas_model.dart';
 import '../../../../../../data/local/isar/models/riwayat_berkas_model.dart';
@@ -17,6 +18,7 @@ import '../../../../../../data/local/isar/repository/riwayat_berkas_repository.d
 import '../../../../../../data/services/PBE_encryption/layanan_penyimpanan.dart';
 
 class DetailBerkasController extends GetxController {
+  final InterstitialAdService interstitialAdService = InterstitialAdService();
   final RepositoriBerkas repositoriBerkas = RepositoriBerkas();
   final RepositoriRiwayatBerkas repositoriRiwayat = RepositoriRiwayatBerkas();
 
@@ -28,21 +30,26 @@ class DetailBerkasController extends GetxController {
   File? berkasAktif;
 
   @override
+  @override
   Future<void> onInit() async {
     super.onInit();
 
     idBerkas = Get.arguments as int;
 
+    interstitialAdService.load();
+
     await memuatData();
+  }
+
+  Future<void> _showAdThen(Future<void> Function() action) async {
+    await interstitialAdService.show(onFinished: action);
   }
 
   Future<void> memuatData() async {
     try {
       isLoading.value = true;
 
-      final data = await repositoriBerkas.berdasarkanId(
-        idBerkas,
-      );
+      final data = await repositoriBerkas.berdasarkanId(idBerkas);
 
       if (data == null) {
         AppSnackbar.gagal(
@@ -58,9 +65,7 @@ class DetailBerkasController extends GetxController {
       berkas.value = data;
 
       daftarRiwayat.assignAll(
-        await repositoriRiwayat.berdasarkanBerkas(
-          idBerkas,
-        ),
+        await repositoriRiwayat.berdasarkanBerkas(idBerkas),
       );
 
       await _cekLokasiBerkas();
@@ -108,9 +113,7 @@ class DetailBerkasController extends GetxController {
       return;
     }
 
-    await Share.shareXFiles([
-      XFile(berkasAktif!.path),
-    ]);
+    await Share.shareXFiles([XFile(berkasAktif!.path)]);
   }
 
   Future<void> unduhBerkas() async {
@@ -122,60 +125,28 @@ class DetailBerkasController extends GetxController {
       return;
     }
 
-    try {
-      final params = SaveFileDialogParams(
-        sourceFilePath: berkasAktif!.path,
-        fileName: path.basename(berkasAktif!.path),
-      );
-
-      final hasil = await FlutterFileDialog.saveFile(
-        params: params,
-      );
-
-      if (hasil != null) {
-        AppToast.sukses(
-          title: "Berkas berhasil disimpan.",
-        );
-      }
-    } catch (_) {
-      AppSnackbar.gagal(
-        title: "Gagal",
-        message: "Tidak dapat menyimpan berkas.",
-      );
-    }
-  }
-
-  final isDeleting = false.obs;
-
-  Future<void> _hapusBerkasFisik() async {
-    if (berkas.value == null) return;
-
-    final folderEnkripsi = await layananPenyimpanan.enkripsiDirektori();
-
-    final folderDekripsi = await layananPenyimpanan.dekripsiDirektori();
-
-    final daftarFile = [
-      File(
-        "${folderEnkripsi.path}/${berkas.value!.namaBerkasEnkripsi}",
-      ),
-      File(
-        "${folderDekripsi.path}/${berkas.value!.namaBerkasAsli}",
-      ),
-    ];
-
-    for (final file in daftarFile) {
+    await _showAdThen(() async {
       try {
-        if (await file.exists()) {
-          await file.delete();
+        final params = SaveFileDialogParams(
+          sourceFilePath: berkasAktif!.path,
+          fileName: path.basename(berkasAktif!.path),
+        );
+
+        final hasil = await FlutterFileDialog.saveFile(params: params);
+
+        if (hasil != null) {
+          AppToast.sukses(title: "Berkas berhasil disimpan.");
         }
       } catch (_) {
         AppSnackbar.gagal(
           title: "Gagal",
-          message: "Tidak dapat menghapus berkas fisik.",
+          message: "Tidak dapat menyimpan berkas.",
         );
       }
-    }
+    });
   }
+
+  final isDeleting = false.obs;
 
   Future<void> hapusBerkas() async {
     if (berkas.value == null) return;
@@ -191,44 +162,36 @@ class DetailBerkasController extends GetxController {
 
     if (!konfirmasi) return;
 
-    try {
-      isDeleting.value = true;
+    await _showAdThen(() async {
+      try {
+        isDeleting.value = true;
 
-      if (berkasAktif != null && await berkasAktif!.exists()) {
-        await berkasAktif!.delete();
+        if (berkasAktif != null && await berkasAktif!.exists()) {
+          await berkasAktif!.delete();
+        }
+
+        await repositoriBerkas.hapusLengkap(berkas.value!.id);
+
+        Get.back(result: true);
+      } catch (_) {
+        AppSnackbar.gagal(
+          title: "Gagal",
+          message: "Tidak dapat menghapus berkas.",
+        );
+      } finally {
+        isDeleting.value = false;
       }
-
-      await repositoriBerkas.hapusLengkap(
-        berkas.value!.id,
-      );
-
-      Get.back(result: true);
-    } catch (_) {
-      AppSnackbar.gagal(
-        title: "Gagal",
-        message: "Tidak dapat menghapus berkas.",
-      );
-    } finally {
-      isDeleting.value = false;
-    }
+    });
   }
 
   String get ukuran {
     if (berkas.value == null) return "-";
 
-    return formatUkuran(
-      berkas.value!.ukuranBerkas,
-    );
+    return formatUkuran(berkas.value!.ukuranBerkas);
   }
 
   String formatUkuran(int bytes) {
-    const units = [
-      "B",
-      "KB",
-      "MB",
-      "GB",
-      "TB",
-    ];
+    const units = ["B", "KB", "MB", "GB", "TB"];
 
     double size = bytes.toDouble();
 
@@ -247,9 +210,7 @@ class DetailBerkasController extends GetxController {
       return "-";
     }
 
-    return path.dirname(
-      berkasAktif!.path,
-    );
+    return path.dirname(berkasAktif!.path);
   }
 
   String get namaFile {
@@ -275,4 +236,10 @@ class DetailBerkasController extends GetxController {
   DateTime? get waktuTerkunci => berkas.value?.waktuTerkunci;
 
   DateTime? get waktuTerbuka => berkas.value?.waktuTerbuka;
+
+  @override
+  void onClose() {
+    interstitialAdService.dispose();
+    super.onClose();
+  }
 }

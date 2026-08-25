@@ -9,6 +9,7 @@ import '../../../../../../../core/errors/app_empty_state.dart';
 import '../../../../../../../core/helper/date_helper/format_date.dart';
 import '../../../../../../../core/utils/responsive_device/responsive_service.dart';
 import '../../../../../../../core/widget/action/app_button.dart';
+import '../../../../../../../core/widget/ads/banner_ad_widget.dart';
 import '../../../../../../../core/widget/navigation/app_appbar.dart';
 import '../../../../../../../localization/locale_keys.dart';
 import '../../../../../../data/local/isar/models/berkas_model.dart';
@@ -63,9 +64,7 @@ class DetailBerkasView extends GetView<DetailBerkasController> {
                       ),
                       child: Column(
                         children: [
-                          _StatusCard(
-                            status: data.statusBerkas,
-                          ),
+                          _StatusCard(status: data.statusBerkas),
                           const SizedBox(height: 20),
                           _InfoCard(
                             title: LocaleKeys.fileInformation.tr,
@@ -94,17 +93,13 @@ class DetailBerkasView extends GetView<DetailBerkasController> {
                                 LocaleKeys.lockedAt.tr,
                                 controller.waktuTerkunci == null
                                     ? "-"
-                                    : formatTanggal(
-                                        controller.waktuTerkunci!,
-                                      ),
+                                    : formatTanggal(controller.waktuTerkunci!),
                               ),
                               _InfoItem(
                                 LocaleKeys.openedAt.tr,
                                 controller.waktuTerbuka == null
                                     ? "-"
-                                    : formatTanggal(
-                                        controller.waktuTerbuka!,
-                                      ),
+                                    : formatTanggal(controller.waktuTerbuka!),
                                 isLast: true,
                               ),
                             ],
@@ -138,6 +133,11 @@ class DetailBerkasView extends GetView<DetailBerkasController> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      // Banner iklan di atas tombol
+                      const BannerAdWidget(),
+
+                      SizedBox(height: Responsive.textFieldSpacing(context)),
+
                       Responsive.useCompactLayout(context)
                           ? Column(
                               children: [
@@ -187,9 +187,7 @@ class DetailBerkasView extends GetView<DetailBerkasController> {
                                 ),
                               ],
                             ),
-                      SizedBox(
-                        height: Responsive.textFieldSpacing(context),
-                      ),
+                      SizedBox(height: Responsive.textFieldSpacing(context)),
                       SizedBox(
                         width: double.infinity,
                         child: Obx(
@@ -220,15 +218,14 @@ class DetailBerkasView extends GetView<DetailBerkasController> {
 class _StatusCard extends StatelessWidget {
   final StatusBerkas status;
 
-  const _StatusCard({
-    required this.status,
-  });
+  const _StatusCard({required this.status});
 
   @override
   Widget build(BuildContext context) {
     final terkunci = status == StatusBerkas.terkunci;
-    final statusColor =
-        terkunci ? context.appTheme.success : context.appTheme.warning;
+    final statusColor = terkunci
+        ? context.appTheme.success
+        : context.appTheme.warning;
 
     return Container(
       width: double.infinity,
@@ -236,10 +233,7 @@ class _StatusCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: statusColor.withOpacity(0.06),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: statusColor.withOpacity(0.18),
-          width: 1,
-        ),
+        border: Border.all(color: statusColor.withOpacity(0.18), width: 1),
       ),
       child: Column(
         children: [
@@ -260,9 +254,7 @@ class _StatusCard extends StatelessWidget {
             terkunci ? LocaleKeys.fileLocked.tr : LocaleKeys.fileUnlocked.tr,
             style: AppTypography.title2(
               fontWeight: AppTypography.bold,
-            ).copyWith(
-              color: context.appTheme.textPrimary,
-            ),
+            ).copyWith(color: context.appTheme.textPrimary),
           ),
           const SizedBox(height: 6),
           Padding(
@@ -274,9 +266,7 @@ class _StatusCard extends StatelessWidget {
               textAlign: TextAlign.center,
               style: AppTypography.bodySmall(
                 fontWeight: AppTypography.regular,
-              ).copyWith(
-                color: context.appTheme.textSecondary,
-              ),
+              ).copyWith(color: context.appTheme.textSecondary),
             ),
           ),
         ],
@@ -289,10 +279,7 @@ class _InfoCard extends StatelessWidget {
   final String title;
   final List<Widget> children;
 
-  const _InfoCard({
-    required this.title,
-    required this.children,
-  });
+  const _InfoCard({required this.title, required this.children});
 
   @override
   Widget build(BuildContext context) {
@@ -302,10 +289,7 @@ class _InfoCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.appTheme.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: context.appTheme.borderSubtle,
-          width: 1,
-        ),
+        border: Border.all(color: context.appTheme.borderSubtle, width: 1),
         boxShadow: [
           BoxShadow(
             color: context.appTheme.overlay.withOpacity(0.02),
@@ -332,9 +316,7 @@ class _InfoCard extends StatelessWidget {
                 title,
                 style: AppTypography.title3(
                   fontWeight: AppTypography.bold,
-                ).copyWith(
-                  color: context.appTheme.textPrimary,
-                ),
+                ).copyWith(color: context.appTheme.textPrimary),
               ),
             ],
           ),
@@ -351,11 +333,7 @@ class _InfoItem extends StatelessWidget {
   final String value;
   final bool isLast;
 
-  const _InfoItem(
-    this.title,
-    this.value, {
-    this.isLast = false,
-  });
+  const _InfoItem(this.title, this.value, {this.isLast = false});
 
   @override
   Widget build(BuildContext context) {
@@ -395,9 +373,7 @@ class _InfoItem extends StatelessWidget {
               value,
               style: AppTypography.subhead(
                 fontWeight: AppTypography.medium,
-              ).copyWith(
-                color: context.appTheme.textPrimary,
-              ),
+              ).copyWith(color: context.appTheme.textPrimary),
             ),
           ),
         ],
