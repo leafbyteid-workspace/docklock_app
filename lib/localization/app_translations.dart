@@ -265,7 +265,7 @@ class AppTranslations extends Translations {
       LocaleKeys.noEncryptedFile: "Belum Ada Berkas",
 
       LocaleKeys.noEncryptedFileDesc:
-          "Silakan pilih berkas .dclock terlebih dahulu untuk melihat informasi berkas dan melakukan proses dekripsi.",
+          "Silakan pilih berkas terlebih dahulu untuk memulai proses penguncian berkas.",
 
       LocaleKeys.decryptingFile: "Mendekripsi Berkas",
 
@@ -755,7 +755,7 @@ class AppTranslations extends Translations {
       LocaleKeys.noEncryptedFile: "No File Selected",
 
       LocaleKeys.noEncryptedFileDesc:
-          "Please select a .dclock file to view its information and decrypt it.",
+          "Please select a file first to begin the file locking process.",
 
       LocaleKeys.decryptingFile: "Decrypting File",
 
