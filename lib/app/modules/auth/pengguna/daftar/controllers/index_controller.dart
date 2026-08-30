@@ -1,7 +1,8 @@
+import 'package:isar_community/isar.dart';
 import 'package:doclock_app/core/errors/app_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:isar/isar.dart';
+
 
 import '../../../../../../core/errors/app_confirmationAlert.dart';
 import '../../../../../../core/utils/security/app_password_hasher.dart';
@@ -241,8 +242,8 @@ class IndexDaftarPenggunaController extends GetxController {
       }
     } catch (e) {
       AppSnackbar.gagal(
-        title: LocaleKeys.anError,
-        message: LocaleKeys.anErrorDesc,
+        title: LocaleKeys.anError.tr,
+        message: LocaleKeys.anErrorDesc.tr,
       );
     } finally {
       isLoading.value = false;

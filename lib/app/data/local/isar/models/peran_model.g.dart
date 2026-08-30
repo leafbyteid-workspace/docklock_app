@@ -37,12 +37,9 @@ const PeranModelSchema = CollectionSchema(
       name: r'namaPeran',
       type: IsarType.string,
     ),
-    r'status': PropertySchema(
-      id: 4,
-      name: r'status',
-      type: IsarType.bool,
-    )
+    r'status': PropertySchema(id: 4, name: r'status', type: IsarType.bool),
   },
+
   estimateSize: _peranModelEstimateSize,
   serialize: _peranModelSerialize,
   deserialize: _peranModelDeserialize,
@@ -59,16 +56,17 @@ const PeranModelSchema = CollectionSchema(
           name: r'namaPeran',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
-    )
+    ),
   },
   links: {},
   embeddedSchemas: {},
+
   getId: _peranModelGetId,
   getLinks: _peranModelGetLinks,
   attach: _peranModelAttach,
-  version: '3.1.0+1',
+  version: '3.3.2',
 );
 
 int _peranModelEstimateSize(
@@ -193,8 +191,10 @@ extension PeranModelByIndex on IsarCollection<PeranModel> {
     return putAllByIndex(r'namaPeran', objects);
   }
 
-  List<Id> putAllByNamaPeranSync(List<PeranModel> objects,
-      {bool saveLinks = true}) {
+  List<Id> putAllByNamaPeranSync(
+    List<PeranModel> objects, {
+    bool saveLinks = true,
+  }) {
     return putAllByIndexSync(r'namaPeran', objects, saveLinks: saveLinks);
   }
 }
@@ -212,10 +212,7 @@ extension PeranModelQueryWhere
     on QueryBuilder<PeranModel, PeranModel, QWhereClause> {
   QueryBuilder<PeranModel, PeranModel, QAfterWhereClause> idEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
@@ -241,8 +238,10 @@ extension PeranModelQueryWhere
     });
   }
 
-  QueryBuilder<PeranModel, PeranModel, QAfterWhereClause> idGreaterThan(Id id,
-      {bool include = false}) {
+  QueryBuilder<PeranModel, PeranModel, QAfterWhereClause> idGreaterThan(
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -250,8 +249,10 @@ extension PeranModelQueryWhere
     });
   }
 
-  QueryBuilder<PeranModel, PeranModel, QAfterWhereClause> idLessThan(Id id,
-      {bool include = false}) {
+  QueryBuilder<PeranModel, PeranModel, QAfterWhereClause> idLessThan(
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -266,56 +267,67 @@ extension PeranModelQueryWhere
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterWhereClause> namaPeranEqualTo(
-      String namaPeran) {
+    String namaPeran,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'namaPeran',
-        value: [namaPeran],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'namaPeran', value: [namaPeran]),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterWhereClause> namaPeranNotEqualTo(
-      String namaPeran) {
+    String namaPeran,
+  ) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'namaPeran',
-              lower: [],
-              upper: [namaPeran],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'namaPeran',
-              lower: [namaPeran],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'namaPeran',
+                lower: [],
+                upper: [namaPeran],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'namaPeran',
+                lower: [namaPeran],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'namaPeran',
-              lower: [namaPeran],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'namaPeran',
-              lower: [],
-              upper: [namaPeran],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'namaPeran',
+                lower: [namaPeran],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'namaPeran',
+                lower: [],
+                upper: [namaPeran],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
@@ -324,40 +336,38 @@ extension PeranModelQueryWhere
 extension PeranModelQueryFilter
     on QueryBuilder<PeranModel, PeranModel, QFilterCondition> {
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition> dibuatPadaEqualTo(
-      DateTime value) {
+    DateTime value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'dibuatPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'dibuatPada', value: value),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      dibuatPadaGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  dibuatPadaGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'dibuatPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'dibuatPada',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      dibuatPadaLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  dibuatPadaLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'dibuatPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'dibuatPada',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -368,153 +378,153 @@ extension PeranModelQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'dibuatPada',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'dibuatPada',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      dihapusPadaIsNull() {
+  dihapusPadaIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'dihapusPada',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'dihapusPada'),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      dihapusPadaIsNotNull() {
+  dihapusPadaIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'dihapusPada',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'dihapusPada'),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      dihapusPadaEqualTo(DateTime? value) {
+  dihapusPadaEqualTo(DateTime? value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'dihapusPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'dihapusPada', value: value),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      dihapusPadaGreaterThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  dihapusPadaGreaterThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'dihapusPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'dihapusPada',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      dihapusPadaLessThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  dihapusPadaLessThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'dihapusPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'dihapusPada',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      dihapusPadaBetween(
+  dihapusPadaBetween(
     DateTime? lower,
     DateTime? upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'dihapusPada',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'dihapusPada',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      diperbaruiPadaEqualTo(DateTime value) {
+  diperbaruiPadaEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'diperbaruiPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'diperbaruiPada', value: value),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      diperbaruiPadaGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  diperbaruiPadaGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'diperbaruiPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'diperbaruiPada',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      diperbaruiPadaLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  diperbaruiPadaLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'diperbaruiPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'diperbaruiPada',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      diperbaruiPadaBetween(
+  diperbaruiPadaBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'diperbaruiPada',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'diperbaruiPada',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition> idEqualTo(
-      Id value) {
+    Id value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
@@ -523,11 +533,13 @@ extension PeranModelQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -536,11 +548,13 @@ extension PeranModelQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -551,13 +565,15 @@ extension PeranModelQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
@@ -566,27 +582,31 @@ extension PeranModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'namaPeran',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'namaPeran',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      namaPeranGreaterThan(
+  namaPeranGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'namaPeran',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'namaPeran',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
@@ -596,12 +616,14 @@ extension PeranModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'namaPeran',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'namaPeran',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
@@ -613,28 +635,29 @@ extension PeranModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'namaPeran',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'namaPeran',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      namaPeranStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  namaPeranStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'namaPeran',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'namaPeran',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
@@ -643,65 +666,71 @@ extension PeranModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'namaPeran',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'namaPeran',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition> namaPeranContains(
-      String value,
-      {bool caseSensitive = true}) {
+    String value, {
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'namaPeran',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'namaPeran',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition> namaPeranMatches(
-      String pattern,
-      {bool caseSensitive = true}) {
+    String pattern, {
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'namaPeran',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'namaPeran',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      namaPeranIsEmpty() {
+  namaPeranIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'namaPeran',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'namaPeran', value: ''),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition>
-      namaPeranIsNotEmpty() {
+  namaPeranIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'namaPeran',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'namaPeran', value: ''),
+      );
     });
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterFilterCondition> statusEqualTo(
-      bool value) {
+    bool value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'status',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'status', value: value),
+      );
     });
   }
 }
@@ -745,7 +774,7 @@ extension PeranModelQuerySortBy
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterSortBy>
-      sortByDiperbaruiPadaDesc() {
+  sortByDiperbaruiPadaDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'diperbaruiPada', Sort.desc);
     });
@@ -809,7 +838,7 @@ extension PeranModelQuerySortThenBy
   }
 
   QueryBuilder<PeranModel, PeranModel, QAfterSortBy>
-      thenByDiperbaruiPadaDesc() {
+  thenByDiperbaruiPadaDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'diperbaruiPada', Sort.desc);
     });
@@ -872,8 +901,9 @@ extension PeranModelQueryWhereDistinct
     });
   }
 
-  QueryBuilder<PeranModel, PeranModel, QDistinct> distinctByNamaPeran(
-      {bool caseSensitive = true}) {
+  QueryBuilder<PeranModel, PeranModel, QDistinct> distinctByNamaPeran({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'namaPeran', caseSensitive: caseSensitive);
     });
@@ -907,7 +937,7 @@ extension PeranModelQueryProperty
   }
 
   QueryBuilder<PeranModel, DateTime, QQueryOperations>
-      diperbaruiPadaProperty() {
+  diperbaruiPadaProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'diperbaruiPada');
     });

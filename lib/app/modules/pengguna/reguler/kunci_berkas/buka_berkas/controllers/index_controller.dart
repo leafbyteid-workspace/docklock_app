@@ -8,6 +8,7 @@ import 'package:doclock_app/core/errors/app_snackbar.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
+import 'package:mime/mime.dart';
 import 'package:path/path.dart' as path;
 import 'package:get/get.dart';
 import 'package:open_filex/open_filex.dart';
@@ -292,6 +293,7 @@ class IndexBukaKunciBerkasController extends GetxController {
         encryptedName: path.basename(memilihBerkas.value!.path),
         size: data.readableSize,
         encryptedAt: DateTime.now(),
+        mimeType: data.mimeType,
       );
 
       proses.value = 1;
@@ -357,36 +359,161 @@ class IndexBukaKunciBerkasController extends GetxController {
   }
 
   Future<void> bukaBerkas() async {
-    if (hasilDekripsi.value == null) return;
+    try {
+      final result = hasilDekripsi.value;
 
-    await OpenFilex.open(hasilDekripsi.value!.file.path);
+      if (result == null) {
+        AppSnackbar.gagal(
+          title: LocaleKeys.anError.tr,
+          message: LocaleKeys.anErrorDesc.tr,
+        );
+        return;
+      }
+
+      final file = result.file;
+
+      if (!await file.exists()) {
+        AppSnackbar.gagal(
+          title: LocaleKeys.anError.tr,
+          message: LocaleKeys.anErrorDesc.tr,
+        );
+        return;
+      }
+
+      final fileName = result.originalName.trim().isNotEmpty
+          ? result.originalName.trim()
+          : path.basename(file.path);
+
+      final mimeType =
+          result.mimeType ??
+          lookupMimeType(fileName) ??
+          lookupMimeType(file.path) ??
+          'application/octet-stream';
+
+      await OpenFilex.open(file.path, type: mimeType);
+    } catch (_) {
+      AppSnackbar.gagal(
+        title: LocaleKeys.anError.tr,
+        message: LocaleKeys.anErrorDesc.tr,
+      );
+    }
   }
 
   Future<void> bagikanBerkas() async {
-    if (hasilDekripsi.value == null) return;
+    try {
+      final result = hasilDekripsi.value;
 
-    // ignore: deprecated_member_use
-    await Share.shareXFiles([XFile(hasilDekripsi.value!.file.path)]);
+      if (result == null) {
+        AppSnackbar.gagal(
+          title: LocaleKeys.anError.tr,
+          message: LocaleKeys.anErrorDesc.tr,
+        );
+        return;
+      }
+
+      final file = result.file;
+
+      if (!await file.exists()) {
+        AppSnackbar.gagal(
+          title: LocaleKeys.anError.tr,
+          message: LocaleKeys.anErrorDesc.tr,
+        );
+        return;
+      }
+
+      final fileName = result.originalName.trim().isNotEmpty
+          ? result.originalName.trim()
+          : path.basename(file.path);
+
+      final mimeType =
+          result.mimeType ??
+          lookupMimeType(fileName) ??
+          lookupMimeType(file.path) ??
+          'application/octet-stream';
+
+      // ignore: deprecated_member_use
+      await Share.shareXFiles([
+        XFile(file.path, name: fileName, mimeType: mimeType),
+      ]);
+    } catch (_) {
+      AppSnackbar.gagal(
+        title: LocaleKeys.anError.tr,
+        message: LocaleKeys.anErrorDesc.tr,
+      );
+    }
   }
 
   Future<void> unduhBerkas() async {
-    if (hasilDekripsi.value == null) return;
+    try {
+      final result = hasilDekripsi.value;
 
-    final params = SaveFileDialogParams(
-      sourceFilePath: hasilDekripsi.value!.file.path,
-      fileName: hasilDekripsi.value!.originalName,
-    );
+      if (result == null) {
+        AppSnackbar.gagal(
+          title: LocaleKeys.anError.tr,
+          message: LocaleKeys.anErrorDesc.tr,
+        );
+        return;
+      }
 
-    await FlutterFileDialog.saveFile(params: params);
+      final file = result.file;
+
+      if (!await file.exists()) {
+        AppSnackbar.gagal(
+          title: LocaleKeys.anError.tr,
+          message: LocaleKeys.anErrorDesc.tr,
+        );
+        return;
+      }
+
+      final fileName = result.originalName.trim().isNotEmpty
+          ? result.originalName.trim()
+          : path.basename(file.path);
+
+      final mimeType =
+          result.mimeType ??
+          lookupMimeType(fileName) ??
+          lookupMimeType(file.path) ??
+          'application/octet-stream';
+
+      final params = SaveFileDialogParams(
+        sourceFilePath: file.path,
+        fileName: fileName,
+        mimeTypesFilter: [mimeType],
+        localOnly: true,
+      );
+
+      final savedPath = await FlutterFileDialog.saveFile(params: params);
+
+      if (savedPath == null) {
+        return;
+      }
+
+      AppToast.sukses(title: LocaleKeys.successful.tr);
+    } catch (_) {
+      AppSnackbar.gagal(
+        title: LocaleKeys.anError.tr,
+        message: LocaleKeys.anErrorDesc.tr,
+      );
+    }
   }
 
   Future<File> simpanBerkasDekripsi(Uint8List bytes) async {
     final folder = await layananPenyimpanan.dekripsiDirektori();
 
-    final file = File("${folder.path}/${metadata.value!.originalFileName}");
+    final data = metadata.value!;
+
+    String originalFileName = data.originalFileName.trim();
+
+    if (path.extension(originalFileName).isEmpty &&
+        data.originalExtension.isNotEmpty) {
+      originalFileName += data.originalExtension;
+    }
+
+    final file = File(path.join(folder.path, originalFileName));
 
     try {
       await file.writeAsBytes(bytes, flush: true);
+
       return file;
     } on FileSystemException {
       await StorageChecker.showStorageFullDialog();

@@ -22,13 +22,7 @@ class AppOpenAdManager {
 
   String get _adUnitId {
     if (Platform.isAndroid) {
-      // TEST ONLY
-      return 'ca-app-pub-3940256099942544/9257395921';
-    }
-
-    if (Platform.isIOS) {
-      // TEST ONLY
-      return 'ca-app-pub-3940256099942544/5575463023';
+      return 'ca-app-pub-2661889861005971/4693341863';
     }
 
     throw UnsupportedError('App Open Ads tidak didukung pada platform ini.');

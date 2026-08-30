@@ -404,15 +404,15 @@ class IndexKunciBerkasController extends GetxController {
       }
     } catch (e) {
       AppSnackbar.gagal(
-        title: LocaleKeys.anError,
-        message: LocaleKeys.anErrorDesc,
+        title: LocaleKeys.anError.tr,
+        message: LocaleKeys.anErrorDesc.tr,
       );
       final sesi = await repositoriSesi.dapatkanSesiAktif();
 
       if (sesi != null) {
         await repositoriRiwayat.tambah(
           idAkun: sesi.idAkun,
-          judulAktivitas: LocaleKeys.encryptedFile,
+          judulAktivitas: LocaleKeys.encryptedFile.tr,
           deskripsi: path.basename(memilihBerkas.value!.path),
           alamatIp: "-",
           namaPerangkat: Platform.operatingSystem,
@@ -486,12 +486,12 @@ class IndexKunciBerkasController extends GetxController {
       final savedPath = await FlutterFileDialog.saveFile(params: params);
 
       if (savedPath != null) {
-        AppToast.sukses(title: LocaleKeys.successful);
+        AppToast.sukses(title: LocaleKeys.successful.tr);
       }
     } catch (e) {
       AppSnackbar.gagal(
-        title: LocaleKeys.anError,
-        message: LocaleKeys.anErrorDesc,
+        title: LocaleKeys.anError.tr,
+        message: LocaleKeys.anErrorDesc.tr,
       );
     }
   }

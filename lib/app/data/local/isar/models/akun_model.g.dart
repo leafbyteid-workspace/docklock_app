@@ -32,11 +32,7 @@ const AkunModelSchema = CollectionSchema(
       name: r'diperbaruiPada',
       type: IsarType.dateTime,
     ),
-    r'email': PropertySchema(
-      id: 3,
-      name: r'email',
-      type: IsarType.string,
-    ),
+    r'email': PropertySchema(id: 3, name: r'email', type: IsarType.string),
     r'idPengguna': PropertySchema(
       id: 4,
       name: r'idPengguna',
@@ -46,8 +42,9 @@ const AkunModelSchema = CollectionSchema(
       id: 5,
       name: r'kataSandi',
       type: IsarType.string,
-    )
+    ),
   },
+
   estimateSize: _akunModelEstimateSize,
   serialize: _akunModelSerialize,
   deserialize: _akunModelDeserialize,
@@ -64,7 +61,7 @@ const AkunModelSchema = CollectionSchema(
           name: r'idPengguna',
           type: IndexType.value,
           caseSensitive: false,
-        )
+        ),
       ],
     ),
     r'email': IndexSchema(
@@ -77,16 +74,17 @@ const AkunModelSchema = CollectionSchema(
           name: r'email',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
-    )
+    ),
   },
   links: {},
   embeddedSchemas: {},
+
   getId: _akunModelGetId,
   getLinks: _akunModelGetLinks,
   attach: _akunModelAttach,
-  version: '3.1.0+1',
+  version: '3.3.2',
 );
 
 int _akunModelEstimateSize(
@@ -216,8 +214,10 @@ extension AkunModelByIndex on IsarCollection<AkunModel> {
     return putAllByIndex(r'idPengguna', objects);
   }
 
-  List<Id> putAllByIdPenggunaSync(List<AkunModel> objects,
-      {bool saveLinks = true}) {
+  List<Id> putAllByIdPenggunaSync(
+    List<AkunModel> objects, {
+    bool saveLinks = true,
+  }) {
     return putAllByIndexSync(r'idPengguna', objects, saveLinks: saveLinks);
   }
 
@@ -295,10 +295,7 @@ extension AkunModelQueryWhere
     on QueryBuilder<AkunModel, AkunModel, QWhereClause> {
   QueryBuilder<AkunModel, AkunModel, QAfterWhereClause> idEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
@@ -324,8 +321,10 @@ extension AkunModelQueryWhere
     });
   }
 
-  QueryBuilder<AkunModel, AkunModel, QAfterWhereClause> idGreaterThan(Id id,
-      {bool include = false}) {
+  QueryBuilder<AkunModel, AkunModel, QAfterWhereClause> idGreaterThan(
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -333,8 +332,10 @@ extension AkunModelQueryWhere
     });
   }
 
-  QueryBuilder<AkunModel, AkunModel, QAfterWhereClause> idLessThan(Id id,
-      {bool include = false}) {
+  QueryBuilder<AkunModel, AkunModel, QAfterWhereClause> idLessThan(
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -349,76 +350,88 @@ extension AkunModelQueryWhere
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterWhereClause> idPenggunaIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'idPengguna',
-        value: [null],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'idPengguna', value: [null]),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterWhereClause> idPenggunaIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.between(
-        indexName: r'idPengguna',
-        lower: [null],
-        includeLower: false,
-        upper: [],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'idPengguna',
+          lower: [null],
+          includeLower: false,
+          upper: [],
+        ),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterWhereClause> idPenggunaEqualTo(
-      int? idPengguna) {
+    int? idPengguna,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'idPengguna',
-        value: [idPengguna],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'idPengguna', value: [idPengguna]),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterWhereClause> idPenggunaNotEqualTo(
-      int? idPengguna) {
+    int? idPengguna,
+  ) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'idPengguna',
-              lower: [],
-              upper: [idPengguna],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'idPengguna',
-              lower: [idPengguna],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'idPengguna',
+                lower: [],
+                upper: [idPengguna],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'idPengguna',
+                lower: [idPengguna],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'idPengguna',
-              lower: [idPengguna],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'idPengguna',
-              lower: [],
-              upper: [idPengguna],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'idPengguna',
+                lower: [idPengguna],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'idPengguna',
+                lower: [],
+                upper: [idPengguna],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
@@ -428,12 +441,14 @@ extension AkunModelQueryWhere
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.between(
-        indexName: r'idPengguna',
-        lower: [idPengguna],
-        includeLower: include,
-        upper: [],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'idPengguna',
+          lower: [idPengguna],
+          includeLower: include,
+          upper: [],
+        ),
+      );
     });
   }
 
@@ -442,12 +457,14 @@ extension AkunModelQueryWhere
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.between(
-        indexName: r'idPengguna',
-        lower: [],
-        upper: [idPengguna],
-        includeUpper: include,
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'idPengguna',
+          lower: [],
+          upper: [idPengguna],
+          includeUpper: include,
+        ),
+      );
     });
   }
 
@@ -458,57 +475,68 @@ extension AkunModelQueryWhere
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.between(
-        indexName: r'idPengguna',
-        lower: [lowerIdPengguna],
-        includeLower: includeLower,
-        upper: [upperIdPengguna],
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'idPengguna',
+          lower: [lowerIdPengguna],
+          includeLower: includeLower,
+          upper: [upperIdPengguna],
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterWhereClause> emailEqualTo(
-      String email) {
+    String email,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'email',
-        value: [email],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'email', value: [email]),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterWhereClause> emailNotEqualTo(
-      String email) {
+    String email,
+  ) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'email',
-              lower: [],
-              upper: [email],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'email',
-              lower: [email],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'email',
+                lower: [],
+                upper: [email],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'email',
+                lower: [email],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'email',
-              lower: [email],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'email',
-              lower: [],
-              upper: [email],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'email',
+                lower: [email],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'email',
+                lower: [],
+                upper: [email],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
@@ -517,26 +545,25 @@ extension AkunModelQueryWhere
 extension AkunModelQueryFilter
     on QueryBuilder<AkunModel, AkunModel, QFilterCondition> {
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition> dibuatPadaEqualTo(
-      DateTime value) {
+    DateTime value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'dibuatPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'dibuatPada', value: value),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition>
-      dibuatPadaGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  dibuatPadaGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'dibuatPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'dibuatPada',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -545,11 +572,13 @@ extension AkunModelQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'dibuatPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'dibuatPada',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -560,55 +589,56 @@ extension AkunModelQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'dibuatPada',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'dibuatPada',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition>
-      dihapusPadaIsNull() {
+  dihapusPadaIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'dihapusPada',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'dihapusPada'),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition>
-      dihapusPadaIsNotNull() {
+  dihapusPadaIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'dihapusPada',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'dihapusPada'),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition> dihapusPadaEqualTo(
-      DateTime? value) {
+    DateTime? value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'dihapusPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'dihapusPada', value: value),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition>
-      dihapusPadaGreaterThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  dihapusPadaGreaterThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'dihapusPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'dihapusPada',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -617,11 +647,13 @@ extension AkunModelQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'dihapusPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'dihapusPada',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -632,69 +664,70 @@ extension AkunModelQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'dihapusPada',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'dihapusPada',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition>
-      diperbaruiPadaEqualTo(DateTime value) {
+  diperbaruiPadaEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'diperbaruiPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'diperbaruiPada', value: value),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition>
-      diperbaruiPadaGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  diperbaruiPadaGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'diperbaruiPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'diperbaruiPada',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition>
-      diperbaruiPadaLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  diperbaruiPadaLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'diperbaruiPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'diperbaruiPada',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition>
-      diperbaruiPadaBetween(
+  diperbaruiPadaBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'diperbaruiPada',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'diperbaruiPada',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
@@ -703,11 +736,13 @@ extension AkunModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'email',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'email',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
@@ -717,12 +752,14 @@ extension AkunModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'email',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'email',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
@@ -732,12 +769,14 @@ extension AkunModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'email',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'email',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
@@ -749,14 +788,16 @@ extension AkunModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'email',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'email',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
@@ -765,11 +806,13 @@ extension AkunModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'email',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'email',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
@@ -778,63 +821,69 @@ extension AkunModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'email',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'email',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition> emailContains(
-      String value,
-      {bool caseSensitive = true}) {
+    String value, {
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'email',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'email',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition> emailMatches(
-      String pattern,
-      {bool caseSensitive = true}) {
+    String pattern, {
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'email',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'email',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition> emailIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'email',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'email', value: ''),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition> emailIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'email',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'email', value: ''),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition> idEqualTo(
-      Id value) {
+    Id value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
@@ -843,11 +892,13 @@ extension AkunModelQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -856,11 +907,13 @@ extension AkunModelQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -871,54 +924,55 @@ extension AkunModelQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition> idPenggunaIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'idPengguna',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'idPengguna'),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition>
-      idPenggunaIsNotNull() {
+  idPenggunaIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'idPengguna',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'idPengguna'),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition> idPenggunaEqualTo(
-      int? value) {
+    int? value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'idPengguna',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'idPengguna', value: value),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition>
-      idPenggunaGreaterThan(
-    int? value, {
-    bool include = false,
-  }) {
+  idPenggunaGreaterThan(int? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'idPengguna',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'idPengguna',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -927,11 +981,13 @@ extension AkunModelQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'idPengguna',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'idPengguna',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -942,13 +998,15 @@ extension AkunModelQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'idPengguna',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'idPengguna',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
@@ -957,27 +1015,31 @@ extension AkunModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'kataSandi',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'kataSandi',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition>
-      kataSandiGreaterThan(
+  kataSandiGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'kataSandi',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'kataSandi',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
@@ -987,12 +1049,14 @@ extension AkunModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'kataSandi',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'kataSandi',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
@@ -1004,14 +1068,16 @@ extension AkunModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'kataSandi',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'kataSandi',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
@@ -1020,11 +1086,13 @@ extension AkunModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'kataSandi',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'kataSandi',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
@@ -1033,54 +1101,60 @@ extension AkunModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'kataSandi',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'kataSandi',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition> kataSandiContains(
-      String value,
-      {bool caseSensitive = true}) {
+    String value, {
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'kataSandi',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'kataSandi',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition> kataSandiMatches(
-      String pattern,
-      {bool caseSensitive = true}) {
+    String pattern, {
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'kataSandi',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'kataSandi',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition> kataSandiIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'kataSandi',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'kataSandi', value: ''),
+      );
     });
   }
 
   QueryBuilder<AkunModel, AkunModel, QAfterFilterCondition>
-      kataSandiIsNotEmpty() {
+  kataSandiIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'kataSandi',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'kataSandi', value: ''),
+      );
     });
   }
 }
@@ -1272,8 +1346,9 @@ extension AkunModelQueryWhereDistinct
     });
   }
 
-  QueryBuilder<AkunModel, AkunModel, QDistinct> distinctByEmail(
-      {bool caseSensitive = true}) {
+  QueryBuilder<AkunModel, AkunModel, QDistinct> distinctByEmail({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'email', caseSensitive: caseSensitive);
     });
@@ -1285,8 +1360,9 @@ extension AkunModelQueryWhereDistinct
     });
   }
 
-  QueryBuilder<AkunModel, AkunModel, QDistinct> distinctByKataSandi(
-      {bool caseSensitive = true}) {
+  QueryBuilder<AkunModel, AkunModel, QDistinct> distinctByKataSandi({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'kataSandi', caseSensitive: caseSensitive);
     });

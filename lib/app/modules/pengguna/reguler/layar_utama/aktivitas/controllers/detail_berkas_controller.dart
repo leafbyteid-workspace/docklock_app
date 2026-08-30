@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_file_dialog/flutter_file_dialog.dart';
 import 'package:get/get.dart';
+import 'package:mime/mime.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path/path.dart' as path;
 import 'package:share_plus/share_plus.dart';
@@ -29,7 +30,6 @@ class DetailBerkasController extends GetxController {
   late final int idBerkas;
   File? berkasAktif;
 
-  @override
   @override
   Future<void> onInit() async {
     super.onInit();
@@ -93,50 +93,108 @@ class DetailBerkasController extends GetxController {
   bool get tersedia => berkasAktif != null;
 
   Future<void> bukaBerkas() async {
-    if (berkasAktif == null) {
-      AppSnackbar.gagal(
-        title: "Berkas Tidak Ditemukan",
-        message: "File tidak ditemukan.",
-      );
-      return;
-    }
+    try {
+      final file = berkasAktif;
 
-    await OpenFilex.open(berkasAktif!.path);
+      if (file == null || !await file.exists()) {
+        AppSnackbar.gagal(
+          title: "Berkas Tidak Ditemukan",
+          message: "File tidak ditemukan.",
+        );
+
+        await _cekLokasiBerkas();
+        return;
+      }
+
+      final fileName = path.basename(file.path);
+
+      final mimeType =
+          lookupMimeType(fileName) ??
+          lookupMimeType(file.path) ??
+          'application/octet-stream';
+
+      final result = await OpenFilex.open(file.path, type: mimeType);
+
+      if (result.type != ResultType.done) {
+        AppSnackbar.gagal(
+          title: "Gagal",
+          message: "Tidak dapat membuka berkas.",
+        );
+      }
+    } catch (_) {
+      AppSnackbar.gagal(title: "Gagal", message: "Tidak dapat membuka berkas.");
+    }
   }
 
   Future<void> bagikanBerkas() async {
-    if (berkasAktif == null) {
-      AppSnackbar.gagal(
-        title: "Berkas Tidak Ditemukan",
-        message: "File tidak ditemukan.",
-      );
-      return;
-    }
+    try {
+      final file = berkasAktif;
 
-    await Share.shareXFiles([XFile(berkasAktif!.path)]);
+      if (file == null || !await file.exists()) {
+        AppSnackbar.gagal(
+          title: "Berkas Tidak Ditemukan",
+          message: "File tidak ditemukan.",
+        );
+
+        await _cekLokasiBerkas();
+        return;
+      }
+
+      final fileName = path.basename(file.path);
+
+      final mimeType =
+          lookupMimeType(fileName) ??
+          lookupMimeType(file.path) ??
+          'application/octet-stream';
+
+      // ignore: deprecated_member_use
+      await Share.shareXFiles([
+        XFile(file.path, name: fileName, mimeType: mimeType),
+      ]);
+    } catch (_) {
+      AppSnackbar.gagal(
+        title: "Gagal",
+        message: "Tidak dapat membagikan berkas.",
+      );
+    }
   }
 
   Future<void> unduhBerkas() async {
-    if (berkasAktif == null) {
+    final file = berkasAktif;
+
+    if (file == null || !await file.exists()) {
       AppSnackbar.gagal(
         title: "Berkas Tidak Ditemukan",
         message: "File tidak ditemukan.",
       );
+
+      await _cekLokasiBerkas();
       return;
     }
 
     await _showAdThen(() async {
       try {
+        final fileName = path.basename(file.path);
+
+        final mimeType =
+            lookupMimeType(fileName) ??
+            lookupMimeType(file.path) ??
+            'application/octet-stream';
+
         final params = SaveFileDialogParams(
-          sourceFilePath: berkasAktif!.path,
-          fileName: path.basename(berkasAktif!.path),
+          sourceFilePath: file.path,
+          fileName: fileName,
+          mimeTypesFilter: [mimeType],
+          localOnly: true,
         );
 
         final hasil = await FlutterFileDialog.saveFile(params: params);
 
-        if (hasil != null) {
-          AppToast.sukses(title: "Berkas berhasil disimpan.");
+        if (hasil == null) {
+          return;
         }
+
+        AppToast.sukses(title: "Berkas berhasil disimpan.");
       } catch (_) {
         AppSnackbar.gagal(
           title: "Gagal",

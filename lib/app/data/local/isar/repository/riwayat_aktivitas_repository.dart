@@ -1,4 +1,4 @@
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 
 import '../models/riwayat_aktivitas_model.dart';
 import '../services/main/isar_service.dart';

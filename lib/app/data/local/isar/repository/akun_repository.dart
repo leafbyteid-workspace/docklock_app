@@ -1,4 +1,4 @@
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 
 import '../models/akun_model.dart';
 import '../services/main/isar_service.dart';

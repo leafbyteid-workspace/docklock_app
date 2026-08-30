@@ -7,7 +7,7 @@ import Foundation
 
 import connectivity_plus
 import file_picker
-import isar_flutter_libs
+import isar_community_flutter_libs
 import path_provider_foundation
 import share_plus
 import url_launcher_macos

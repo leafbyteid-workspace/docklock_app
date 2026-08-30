@@ -1,4 +1,4 @@
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 
 import '../models/berkas_model.dart';
 import '../models/riwayat_berkas_model.dart';

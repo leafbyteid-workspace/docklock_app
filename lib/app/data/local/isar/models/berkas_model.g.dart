@@ -77,8 +77,9 @@ const BerkasModelSchema = CollectionSchema(
       id: 11,
       name: r'waktuTerkunci',
       type: IsarType.dateTime,
-    )
+    ),
   },
+
   estimateSize: _berkasModelEstimateSize,
   serialize: _berkasModelSerialize,
   deserialize: _berkasModelDeserialize,
@@ -95,7 +96,7 @@ const BerkasModelSchema = CollectionSchema(
           name: r'idPengguna',
           type: IndexType.value,
           caseSensitive: false,
-        )
+        ),
       ],
     ),
     r'kodeUnik': IndexSchema(
@@ -108,16 +109,17 @@ const BerkasModelSchema = CollectionSchema(
           name: r'kodeUnik',
           type: IndexType.hash,
           caseSensitive: true,
-        )
+        ),
       ],
-    )
+    ),
   },
   links: {},
   embeddedSchemas: {},
+
   getId: _berkasModelGetId,
   getLinks: _berkasModelGetLinks,
   attach: _berkasModelAttach,
-  version: '3.1.0+1',
+  version: '3.3.2',
 );
 
 int _berkasModelEstimateSize(
@@ -171,7 +173,7 @@ BerkasModel _berkasModelDeserialize(
   object.namaBerkasEnkripsi = reader.readString(offsets[7]);
   object.statusBerkas =
       _BerkasModelstatusBerkasValueEnumMap[reader.readByteOrNull(offsets[8])] ??
-          StatusBerkas.terkunci;
+      StatusBerkas.terkunci;
   object.ukuranBerkas = reader.readLong(offsets[9]);
   object.waktuTerbuka = reader.readDateTimeOrNull(offsets[10]);
   object.waktuTerkunci = reader.readDateTimeOrNull(offsets[11]);
@@ -202,9 +204,11 @@ P _berkasModelDeserializeProp<P>(
     case 7:
       return (reader.readString(offset)) as P;
     case 8:
-      return (_BerkasModelstatusBerkasValueEnumMap[
-              reader.readByteOrNull(offset)] ??
-          StatusBerkas.terkunci) as P;
+      return (_BerkasModelstatusBerkasValueEnumMap[reader.readByteOrNull(
+                offset,
+              )] ??
+              StatusBerkas.terkunci)
+          as P;
     case 9:
       return (reader.readLong(offset)) as P;
     case 10:
@@ -216,10 +220,7 @@ P _berkasModelDeserializeProp<P>(
   }
 }
 
-const _BerkasModelstatusBerkasEnumValueMap = {
-  'terkunci': 0,
-  'terbuka': 1,
-};
+const _BerkasModelstatusBerkasEnumValueMap = {'terkunci': 0, 'terbuka': 1};
 const _BerkasModelstatusBerkasValueEnumMap = {
   0: StatusBerkas.terkunci,
   1: StatusBerkas.terbuka,
@@ -234,7 +235,10 @@ List<IsarLinkBase<dynamic>> _berkasModelGetLinks(BerkasModel object) {
 }
 
 void _berkasModelAttach(
-    IsarCollection<dynamic> col, Id id, BerkasModel object) {
+  IsarCollection<dynamic> col,
+  Id id,
+  BerkasModel object,
+) {
   object.id = id;
 }
 
@@ -287,8 +291,10 @@ extension BerkasModelByIndex on IsarCollection<BerkasModel> {
     return putAllByIndex(r'kodeUnik', objects);
   }
 
-  List<Id> putAllByKodeUnikSync(List<BerkasModel> objects,
-      {bool saveLinks = true}) {
+  List<Id> putAllByKodeUnikSync(
+    List<BerkasModel> objects, {
+    bool saveLinks = true,
+  }) {
     return putAllByIndexSync(r'kodeUnik', objects, saveLinks: saveLinks);
   }
 }
@@ -314,15 +320,13 @@ extension BerkasModelQueryWhere
     on QueryBuilder<BerkasModel, BerkasModel, QWhereClause> {
   QueryBuilder<BerkasModel, BerkasModel, QAfterWhereClause> idEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterWhereClause> idNotEqualTo(
-      Id id) {
+    Id id,
+  ) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -344,8 +348,10 @@ extension BerkasModelQueryWhere
     });
   }
 
-  QueryBuilder<BerkasModel, BerkasModel, QAfterWhereClause> idGreaterThan(Id id,
-      {bool include = false}) {
+  QueryBuilder<BerkasModel, BerkasModel, QAfterWhereClause> idGreaterThan(
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -353,8 +359,10 @@ extension BerkasModelQueryWhere
     });
   }
 
-  QueryBuilder<BerkasModel, BerkasModel, QAfterWhereClause> idLessThan(Id id,
-      {bool include = false}) {
+  QueryBuilder<BerkasModel, BerkasModel, QAfterWhereClause> idLessThan(
+    Id id, {
+    bool include = false,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -369,72 +377,81 @@ extension BerkasModelQueryWhere
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterWhereClause> idPenggunaEqualTo(
-      int idPengguna) {
+    int idPengguna,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'idPengguna',
-        value: [idPengguna],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'idPengguna', value: [idPengguna]),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterWhereClause>
-      idPenggunaNotEqualTo(int idPengguna) {
+  idPenggunaNotEqualTo(int idPengguna) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'idPengguna',
-              lower: [],
-              upper: [idPengguna],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'idPengguna',
-              lower: [idPengguna],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'idPengguna',
+                lower: [],
+                upper: [idPengguna],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'idPengguna',
+                lower: [idPengguna],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'idPengguna',
-              lower: [idPengguna],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'idPengguna',
-              lower: [],
-              upper: [idPengguna],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'idPengguna',
+                lower: [idPengguna],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'idPengguna',
+                lower: [],
+                upper: [idPengguna],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterWhereClause>
-      idPenggunaGreaterThan(
-    int idPengguna, {
-    bool include = false,
-  }) {
+  idPenggunaGreaterThan(int idPengguna, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.between(
-        indexName: r'idPengguna',
-        lower: [idPengguna],
-        includeLower: include,
-        upper: [],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'idPengguna',
+          lower: [idPengguna],
+          includeLower: include,
+          upper: [],
+        ),
+      );
     });
   }
 
@@ -443,12 +460,14 @@ extension BerkasModelQueryWhere
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.between(
-        indexName: r'idPengguna',
-        lower: [],
-        upper: [idPengguna],
-        includeUpper: include,
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'idPengguna',
+          lower: [],
+          upper: [idPengguna],
+          includeUpper: include,
+        ),
+      );
     });
   }
 
@@ -459,57 +478,68 @@ extension BerkasModelQueryWhere
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.between(
-        indexName: r'idPengguna',
-        lower: [lowerIdPengguna],
-        includeLower: includeLower,
-        upper: [upperIdPengguna],
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.between(
+          indexName: r'idPengguna',
+          lower: [lowerIdPengguna],
+          includeLower: includeLower,
+          upper: [upperIdPengguna],
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterWhereClause> kodeUnikEqualTo(
-      String kodeUnik) {
+    String kodeUnik,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IndexWhereClause.equalTo(
-        indexName: r'kodeUnik',
-        value: [kodeUnik],
-      ));
+      return query.addWhereClause(
+        IndexWhereClause.equalTo(indexName: r'kodeUnik', value: [kodeUnik]),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterWhereClause> kodeUnikNotEqualTo(
-      String kodeUnik) {
+    String kodeUnik,
+  ) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'kodeUnik',
-              lower: [],
-              upper: [kodeUnik],
-              includeUpper: false,
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'kodeUnik',
-              lower: [kodeUnik],
-              includeLower: false,
-              upper: [],
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'kodeUnik',
+                lower: [],
+                upper: [kodeUnik],
+                includeUpper: false,
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'kodeUnik',
+                lower: [kodeUnik],
+                includeLower: false,
+                upper: [],
+              ),
+            );
       } else {
         return query
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'kodeUnik',
-              lower: [kodeUnik],
-              includeLower: false,
-              upper: [],
-            ))
-            .addWhereClause(IndexWhereClause.between(
-              indexName: r'kodeUnik',
-              lower: [],
-              upper: [kodeUnik],
-              includeUpper: false,
-            ));
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'kodeUnik',
+                lower: [kodeUnik],
+                includeLower: false,
+                upper: [],
+              ),
+            )
+            .addWhereClause(
+              IndexWhereClause.between(
+                indexName: r'kodeUnik',
+                lower: [],
+                upper: [kodeUnik],
+                includeUpper: false,
+              ),
+            );
       }
     });
   }
@@ -518,239 +548,239 @@ extension BerkasModelQueryWhere
 extension BerkasModelQueryFilter
     on QueryBuilder<BerkasModel, BerkasModel, QFilterCondition> {
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      dibuatPadaEqualTo(DateTime value) {
+  dibuatPadaEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'dibuatPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'dibuatPada', value: value),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      dibuatPadaGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  dibuatPadaGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'dibuatPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'dibuatPada',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      dibuatPadaLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  dibuatPadaLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'dibuatPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'dibuatPada',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      dibuatPadaBetween(
+  dibuatPadaBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'dibuatPada',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'dibuatPada',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      dihapusPadaIsNull() {
+  dihapusPadaIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'dihapusPada',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'dihapusPada'),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      dihapusPadaIsNotNull() {
+  dihapusPadaIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'dihapusPada',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'dihapusPada'),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      dihapusPadaEqualTo(DateTime? value) {
+  dihapusPadaEqualTo(DateTime? value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'dihapusPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'dihapusPada', value: value),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      dihapusPadaGreaterThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  dihapusPadaGreaterThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'dihapusPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'dihapusPada',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      dihapusPadaLessThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  dihapusPadaLessThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'dihapusPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'dihapusPada',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      dihapusPadaBetween(
+  dihapusPadaBetween(
     DateTime? lower,
     DateTime? upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'dihapusPada',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'dihapusPada',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      diperbaruiPadaEqualTo(DateTime value) {
+  diperbaruiPadaEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'diperbaruiPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'diperbaruiPada', value: value),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      diperbaruiPadaGreaterThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  diperbaruiPadaGreaterThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'diperbaruiPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'diperbaruiPada',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      diperbaruiPadaLessThan(
-    DateTime value, {
-    bool include = false,
-  }) {
+  diperbaruiPadaLessThan(DateTime value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'diperbaruiPada',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'diperbaruiPada',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      diperbaruiPadaBetween(
+  diperbaruiPadaBetween(
     DateTime lower,
     DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'diperbaruiPada',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'diperbaruiPada',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      ekstensiBerkasEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  ekstensiBerkasEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'ekstensiBerkas',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'ekstensiBerkas',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      ekstensiBerkasGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'ekstensiBerkas',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      ekstensiBerkasLessThan(
+  ekstensiBerkasGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'ekstensiBerkas',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'ekstensiBerkas',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      ekstensiBerkasBetween(
+  ekstensiBerkasLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'ekstensiBerkas',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
+  ekstensiBerkasBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -758,94 +788,96 @@ extension BerkasModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'ekstensiBerkas',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'ekstensiBerkas',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      ekstensiBerkasStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  ekstensiBerkasStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'ekstensiBerkas',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'ekstensiBerkas',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      ekstensiBerkasEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  ekstensiBerkasEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'ekstensiBerkas',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'ekstensiBerkas',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      ekstensiBerkasContains(String value, {bool caseSensitive = true}) {
+  ekstensiBerkasContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'ekstensiBerkas',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'ekstensiBerkas',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      ekstensiBerkasMatches(String pattern, {bool caseSensitive = true}) {
+  ekstensiBerkasMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'ekstensiBerkas',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'ekstensiBerkas',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      ekstensiBerkasIsEmpty() {
+  ekstensiBerkasIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'ekstensiBerkas',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'ekstensiBerkas', value: ''),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      ekstensiBerkasIsNotEmpty() {
+  ekstensiBerkasIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'ekstensiBerkas',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'ekstensiBerkas', value: ''),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition> idEqualTo(
-      Id value) {
+    Id value,
+  ) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
@@ -854,11 +886,13 @@ extension BerkasModelQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -867,11 +901,13 @@ extension BerkasModelQueryFilter
     bool include = false,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
@@ -882,69 +918,70 @@ extension BerkasModelQueryFilter
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      idPenggunaEqualTo(int value) {
+  idPenggunaEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'idPengguna',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'idPengguna', value: value),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      idPenggunaGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  idPenggunaGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'idPengguna',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'idPengguna',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      idPenggunaLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  idPenggunaLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'idPengguna',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'idPengguna',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      idPenggunaBetween(
+  idPenggunaBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'idPengguna',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'idPengguna',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
@@ -953,43 +990,49 @@ extension BerkasModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'kodeUnik',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'kodeUnik',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      kodeUnikGreaterThan(
+  kodeUnikGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'kodeUnik',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'kodeUnik',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      kodeUnikLessThan(
+  kodeUnikLessThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'kodeUnik',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'kodeUnik',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
@@ -1001,136 +1044,142 @@ extension BerkasModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'kodeUnik',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'kodeUnik',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      kodeUnikStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  kodeUnikStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'kodeUnik',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'kodeUnik',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      kodeUnikEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  kodeUnikEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'kodeUnik',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'kodeUnik',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      kodeUnikContains(String value, {bool caseSensitive = true}) {
+  kodeUnikContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'kodeUnik',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'kodeUnik',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition> kodeUnikMatches(
-      String pattern,
-      {bool caseSensitive = true}) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'kodeUnik',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      kodeUnikIsEmpty() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'kodeUnik',
-        value: '',
-      ));
-    });
-  }
-
-  QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      kodeUnikIsNotEmpty() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'kodeUnik',
-        value: '',
-      ));
-    });
-  }
-
-  QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasAsliEqualTo(
-    String value, {
+    String pattern, {
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'namaBerkasAsli',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'kodeUnik',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasAsliGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
+  kodeUnikIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'namaBerkasAsli',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'kodeUnik', value: ''),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasAsliLessThan(
+  kodeUnikIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'kodeUnik', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
+  namaBerkasAsliEqualTo(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'namaBerkasAsli',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
+  namaBerkasAsliGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'namaBerkasAsli',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'namaBerkasAsli',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasAsliBetween(
+  namaBerkasAsliLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'namaBerkasAsli',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
+  namaBerkasAsliBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -1138,135 +1187,140 @@ extension BerkasModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'namaBerkasAsli',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'namaBerkasAsli',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasAsliStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  namaBerkasAsliStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'namaBerkasAsli',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'namaBerkasAsli',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasAsliEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  namaBerkasAsliEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'namaBerkasAsli',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'namaBerkasAsli',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasAsliContains(String value, {bool caseSensitive = true}) {
+  namaBerkasAsliContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'namaBerkasAsli',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'namaBerkasAsli',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasAsliMatches(String pattern, {bool caseSensitive = true}) {
+  namaBerkasAsliMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'namaBerkasAsli',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'namaBerkasAsli',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasAsliIsEmpty() {
+  namaBerkasAsliIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'namaBerkasAsli',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'namaBerkasAsli', value: ''),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasAsliIsNotEmpty() {
+  namaBerkasAsliIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'namaBerkasAsli',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'namaBerkasAsli', value: ''),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasEnkripsiEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  namaBerkasEnkripsiEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'namaBerkasEnkripsi',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'namaBerkasEnkripsi',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasEnkripsiGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'namaBerkasEnkripsi',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasEnkripsiLessThan(
+  namaBerkasEnkripsiGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'namaBerkasEnkripsi',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'namaBerkasEnkripsi',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasEnkripsiBetween(
+  namaBerkasEnkripsiLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'namaBerkasEnkripsi',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
+  namaBerkasEnkripsiBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -1274,344 +1328,342 @@ extension BerkasModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'namaBerkasEnkripsi',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'namaBerkasEnkripsi',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasEnkripsiStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  namaBerkasEnkripsiStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'namaBerkasEnkripsi',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'namaBerkasEnkripsi',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasEnkripsiEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  namaBerkasEnkripsiEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'namaBerkasEnkripsi',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'namaBerkasEnkripsi',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasEnkripsiContains(String value, {bool caseSensitive = true}) {
+  namaBerkasEnkripsiContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'namaBerkasEnkripsi',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'namaBerkasEnkripsi',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasEnkripsiMatches(String pattern, {bool caseSensitive = true}) {
+  namaBerkasEnkripsiMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'namaBerkasEnkripsi',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'namaBerkasEnkripsi',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasEnkripsiIsEmpty() {
+  namaBerkasEnkripsiIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'namaBerkasEnkripsi',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'namaBerkasEnkripsi', value: ''),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      namaBerkasEnkripsiIsNotEmpty() {
+  namaBerkasEnkripsiIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'namaBerkasEnkripsi',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'namaBerkasEnkripsi', value: ''),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      statusBerkasEqualTo(StatusBerkas value) {
+  statusBerkasEqualTo(StatusBerkas value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'statusBerkas',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'statusBerkas', value: value),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      statusBerkasGreaterThan(
-    StatusBerkas value, {
-    bool include = false,
-  }) {
+  statusBerkasGreaterThan(StatusBerkas value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'statusBerkas',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'statusBerkas',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      statusBerkasLessThan(
-    StatusBerkas value, {
-    bool include = false,
-  }) {
+  statusBerkasLessThan(StatusBerkas value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'statusBerkas',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'statusBerkas',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      statusBerkasBetween(
+  statusBerkasBetween(
     StatusBerkas lower,
     StatusBerkas upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'statusBerkas',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'statusBerkas',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      ukuranBerkasEqualTo(int value) {
+  ukuranBerkasEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'ukuranBerkas',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'ukuranBerkas', value: value),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      ukuranBerkasGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  ukuranBerkasGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'ukuranBerkas',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'ukuranBerkas',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      ukuranBerkasLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  ukuranBerkasLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'ukuranBerkas',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'ukuranBerkas',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      ukuranBerkasBetween(
+  ukuranBerkasBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'ukuranBerkas',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'ukuranBerkas',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      waktuTerbukaIsNull() {
+  waktuTerbukaIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'waktuTerbuka',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'waktuTerbuka'),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      waktuTerbukaIsNotNull() {
+  waktuTerbukaIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'waktuTerbuka',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'waktuTerbuka'),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      waktuTerbukaEqualTo(DateTime? value) {
+  waktuTerbukaEqualTo(DateTime? value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'waktuTerbuka',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'waktuTerbuka', value: value),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      waktuTerbukaGreaterThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  waktuTerbukaGreaterThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'waktuTerbuka',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'waktuTerbuka',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      waktuTerbukaLessThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  waktuTerbukaLessThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'waktuTerbuka',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'waktuTerbuka',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      waktuTerbukaBetween(
+  waktuTerbukaBetween(
     DateTime? lower,
     DateTime? upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'waktuTerbuka',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'waktuTerbuka',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      waktuTerkunciIsNull() {
+  waktuTerkunciIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'waktuTerkunci',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'waktuTerkunci'),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      waktuTerkunciIsNotNull() {
+  waktuTerkunciIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'waktuTerkunci',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'waktuTerkunci'),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      waktuTerkunciEqualTo(DateTime? value) {
+  waktuTerkunciEqualTo(DateTime? value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'waktuTerkunci',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'waktuTerkunci', value: value),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      waktuTerkunciGreaterThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  waktuTerkunciGreaterThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'waktuTerkunci',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'waktuTerkunci',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      waktuTerkunciLessThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  waktuTerkunciLessThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'waktuTerkunci',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'waktuTerkunci',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterFilterCondition>
-      waktuTerkunciBetween(
+  waktuTerkunciBetween(
     DateTime? lower,
     DateTime? upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'waktuTerkunci',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'waktuTerkunci',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
@@ -1655,7 +1707,7 @@ extension BerkasModelQuerySortBy
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      sortByDiperbaruiPadaDesc() {
+  sortByDiperbaruiPadaDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'diperbaruiPada', Sort.desc);
     });
@@ -1668,7 +1720,7 @@ extension BerkasModelQuerySortBy
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      sortByEkstensiBerkasDesc() {
+  sortByEkstensiBerkasDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'ekstensiBerkas', Sort.desc);
     });
@@ -1705,21 +1757,21 @@ extension BerkasModelQuerySortBy
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      sortByNamaBerkasAsliDesc() {
+  sortByNamaBerkasAsliDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'namaBerkasAsli', Sort.desc);
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      sortByNamaBerkasEnkripsi() {
+  sortByNamaBerkasEnkripsi() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'namaBerkasEnkripsi', Sort.asc);
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      sortByNamaBerkasEnkripsiDesc() {
+  sortByNamaBerkasEnkripsiDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'namaBerkasEnkripsi', Sort.desc);
     });
@@ -1732,7 +1784,7 @@ extension BerkasModelQuerySortBy
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      sortByStatusBerkasDesc() {
+  sortByStatusBerkasDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'statusBerkas', Sort.desc);
     });
@@ -1745,7 +1797,7 @@ extension BerkasModelQuerySortBy
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      sortByUkuranBerkasDesc() {
+  sortByUkuranBerkasDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'ukuranBerkas', Sort.desc);
     });
@@ -1758,7 +1810,7 @@ extension BerkasModelQuerySortBy
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      sortByWaktuTerbukaDesc() {
+  sortByWaktuTerbukaDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'waktuTerbuka', Sort.desc);
     });
@@ -1771,7 +1823,7 @@ extension BerkasModelQuerySortBy
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      sortByWaktuTerkunciDesc() {
+  sortByWaktuTerkunciDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'waktuTerkunci', Sort.desc);
     });
@@ -1811,7 +1863,7 @@ extension BerkasModelQuerySortThenBy
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      thenByDiperbaruiPadaDesc() {
+  thenByDiperbaruiPadaDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'diperbaruiPada', Sort.desc);
     });
@@ -1824,7 +1876,7 @@ extension BerkasModelQuerySortThenBy
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      thenByEkstensiBerkasDesc() {
+  thenByEkstensiBerkasDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'ekstensiBerkas', Sort.desc);
     });
@@ -1873,21 +1925,21 @@ extension BerkasModelQuerySortThenBy
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      thenByNamaBerkasAsliDesc() {
+  thenByNamaBerkasAsliDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'namaBerkasAsli', Sort.desc);
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      thenByNamaBerkasEnkripsi() {
+  thenByNamaBerkasEnkripsi() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'namaBerkasEnkripsi', Sort.asc);
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      thenByNamaBerkasEnkripsiDesc() {
+  thenByNamaBerkasEnkripsiDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'namaBerkasEnkripsi', Sort.desc);
     });
@@ -1900,7 +1952,7 @@ extension BerkasModelQuerySortThenBy
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      thenByStatusBerkasDesc() {
+  thenByStatusBerkasDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'statusBerkas', Sort.desc);
     });
@@ -1913,7 +1965,7 @@ extension BerkasModelQuerySortThenBy
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      thenByUkuranBerkasDesc() {
+  thenByUkuranBerkasDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'ukuranBerkas', Sort.desc);
     });
@@ -1926,7 +1978,7 @@ extension BerkasModelQuerySortThenBy
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      thenByWaktuTerbukaDesc() {
+  thenByWaktuTerbukaDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'waktuTerbuka', Sort.desc);
     });
@@ -1939,7 +1991,7 @@ extension BerkasModelQuerySortThenBy
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QAfterSortBy>
-      thenByWaktuTerkunciDesc() {
+  thenByWaktuTerkunciDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'waktuTerkunci', Sort.desc);
     });
@@ -1966,11 +2018,14 @@ extension BerkasModelQueryWhereDistinct
     });
   }
 
-  QueryBuilder<BerkasModel, BerkasModel, QDistinct> distinctByEkstensiBerkas(
-      {bool caseSensitive = true}) {
+  QueryBuilder<BerkasModel, BerkasModel, QDistinct> distinctByEkstensiBerkas({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'ekstensiBerkas',
-          caseSensitive: caseSensitive);
+      return query.addDistinctBy(
+        r'ekstensiBerkas',
+        caseSensitive: caseSensitive,
+      );
     });
   }
 
@@ -1980,26 +2035,32 @@ extension BerkasModelQueryWhereDistinct
     });
   }
 
-  QueryBuilder<BerkasModel, BerkasModel, QDistinct> distinctByKodeUnik(
-      {bool caseSensitive = true}) {
+  QueryBuilder<BerkasModel, BerkasModel, QDistinct> distinctByKodeUnik({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'kodeUnik', caseSensitive: caseSensitive);
     });
   }
 
-  QueryBuilder<BerkasModel, BerkasModel, QDistinct> distinctByNamaBerkasAsli(
-      {bool caseSensitive = true}) {
+  QueryBuilder<BerkasModel, BerkasModel, QDistinct> distinctByNamaBerkasAsli({
+    bool caseSensitive = true,
+  }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'namaBerkasAsli',
-          caseSensitive: caseSensitive);
+      return query.addDistinctBy(
+        r'namaBerkasAsli',
+        caseSensitive: caseSensitive,
+      );
     });
   }
 
   QueryBuilder<BerkasModel, BerkasModel, QDistinct>
-      distinctByNamaBerkasEnkripsi({bool caseSensitive = true}) {
+  distinctByNamaBerkasEnkripsi({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'namaBerkasEnkripsi',
-          caseSensitive: caseSensitive);
+      return query.addDistinctBy(
+        r'namaBerkasEnkripsi',
+        caseSensitive: caseSensitive,
+      );
     });
   }
 
@@ -2049,7 +2110,7 @@ extension BerkasModelQueryProperty
   }
 
   QueryBuilder<BerkasModel, DateTime, QQueryOperations>
-      diperbaruiPadaProperty() {
+  diperbaruiPadaProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'diperbaruiPada');
     });
@@ -2080,14 +2141,14 @@ extension BerkasModelQueryProperty
   }
 
   QueryBuilder<BerkasModel, String, QQueryOperations>
-      namaBerkasEnkripsiProperty() {
+  namaBerkasEnkripsiProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'namaBerkasEnkripsi');
     });
   }
 
   QueryBuilder<BerkasModel, StatusBerkas, QQueryOperations>
-      statusBerkasProperty() {
+  statusBerkasProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'statusBerkas');
     });
@@ -2100,14 +2161,14 @@ extension BerkasModelQueryProperty
   }
 
   QueryBuilder<BerkasModel, DateTime?, QQueryOperations>
-      waktuTerbukaProperty() {
+  waktuTerbukaProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'waktuTerbuka');
     });
   }
 
   QueryBuilder<BerkasModel, DateTime?, QQueryOperations>
-      waktuTerkunciProperty() {
+  waktuTerkunciProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'waktuTerkunci');
     });

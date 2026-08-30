@@ -20,13 +20,8 @@ class InterstitialAdService {
   /// Ganti dengan Ad Unit ID production Anda sebelum release.
   String get _adUnitId {
     if (Platform.isAndroid) {
-      return 'ca-app-pub-3940256099942544/1033173712';
+      return 'ca-app-pub-2661889861005971/7299323900';
     }
-
-    if (Platform.isIOS) {
-      return 'ca-app-pub-3940256099942544/4411468910';
-    }
-
     return '';
   }
 
