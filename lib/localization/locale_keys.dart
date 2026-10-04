@@ -265,6 +265,7 @@ class LocaleKeys {
 
   static const total = "total";
   static const successful = "successful";
+  static const fileStored = "file_stored";
 
   // Informasi Pribadi
   static const userDataDetails = "user_data_details";
@@ -360,6 +361,8 @@ class LocaleKeys {
 
   static const dataNotFound = "data_not_found";
   static const dataNotFoundDesc = "data_not_found_desc";
+
+  static const fileDeletedConfirmation = "file_deleted_confirmation";
 
   // Profil
   static const myProfile = "my_profile";

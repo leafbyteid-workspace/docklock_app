@@ -53,8 +53,8 @@ class DetailBerkasController extends GetxController {
 
       if (data == null) {
         AppSnackbar.gagal(
-          title: "Data Tidak Ditemukan",
-          message: "Berkas tidak tersedia.",
+          title: LocaleKeys.dataNotFound.tr,
+          message: LocaleKeys.dataNotFoundDesc.tr,
         );
 
         Get.back();
@@ -98,8 +98,8 @@ class DetailBerkasController extends GetxController {
 
       if (file == null || !await file.exists()) {
         AppSnackbar.gagal(
-          title: "Berkas Tidak Ditemukan",
-          message: "File tidak ditemukan.",
+          title: LocaleKeys.anError.tr,
+          message: LocaleKeys.anErrorDesc.tr,
         );
 
         await _cekLokasiBerkas();
@@ -117,12 +117,12 @@ class DetailBerkasController extends GetxController {
 
       if (result.type != ResultType.done) {
         AppSnackbar.gagal(
-          title: "Gagal",
-          message: "Tidak dapat membuka berkas.",
+          title: LocaleKeys.anError.tr,
+          message: LocaleKeys.anErrorDesc.tr,
         );
       }
     } catch (_) {
-      AppSnackbar.gagal(title: "Gagal", message: "Tidak dapat membuka berkas.");
+      AppSnackbar.gagal(title: LocaleKeys.anError.tr, message: LocaleKeys.anErrorDesc.tr);
     }
   }
 
@@ -132,8 +132,8 @@ class DetailBerkasController extends GetxController {
 
       if (file == null || !await file.exists()) {
         AppSnackbar.gagal(
-          title: "Berkas Tidak Ditemukan",
-          message: "File tidak ditemukan.",
+          title: LocaleKeys.dataNotFound.tr,
+          message: LocaleKeys.dataNotFoundDesc.tr,
         );
 
         await _cekLokasiBerkas();
@@ -153,8 +153,8 @@ class DetailBerkasController extends GetxController {
       ]);
     } catch (_) {
       AppSnackbar.gagal(
-        title: "Gagal",
-        message: "Tidak dapat membagikan berkas.",
+        title: LocaleKeys.anError.tr,
+        message: LocaleKeys.anErrorDesc.tr,
       );
     }
   }
@@ -194,11 +194,11 @@ class DetailBerkasController extends GetxController {
           return;
         }
 
-        AppToast.sukses(title: "Berkas berhasil disimpan.");
+        AppToast.sukses(title: LocaleKeys.fileStored.tr);
       } catch (_) {
         AppSnackbar.gagal(
-          title: "Gagal",
-          message: "Tidak dapat menyimpan berkas.",
+          title: LocaleKeys.anError.tr,
+          message: LocaleKeys.anErrorDesc.tr,
         );
       }
     });
@@ -233,8 +233,8 @@ class DetailBerkasController extends GetxController {
         Get.back(result: true);
       } catch (_) {
         AppSnackbar.gagal(
-          title: "Gagal",
-          message: "Tidak dapat menghapus berkas.",
+          title: LocaleKeys.anError.tr,
+          message: LocaleKeys.anErrorDesc.tr,
         );
       } finally {
         isDeleting.value = false;

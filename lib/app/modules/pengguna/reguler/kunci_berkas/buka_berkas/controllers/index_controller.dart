@@ -305,7 +305,7 @@ class IndexBukaKunciBerkasController extends GetxController {
       if (idPengguna != null) {
         await repositoriRiwayat.tambah(
           idAkun: idPengguna.idAkun,
-          judulAktivitas: LocaleKeys.openingFile,
+          judulAktivitas: LocaleKeys.decryptActivity.tr,
           deskripsi: path.basename(memilihBerkas.value!.path),
           alamatIp: "-",
           namaPerangkat: Platform.operatingSystem,

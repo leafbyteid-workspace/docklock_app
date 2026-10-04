@@ -160,6 +160,7 @@ class AppTranslations extends Translations {
 
       LocaleKeys.total: "Total",
       LocaleKeys.successful: "Berhasil",
+      LocaleKeys.fileStored: "Berkas Berhasil Tersimpan",
 
       // Kunci Berkas
       LocaleKeys.lockFile: "Kunci Berkas",
@@ -650,6 +651,7 @@ class AppTranslations extends Translations {
 
       LocaleKeys.total: "Total",
       LocaleKeys.successful: "Successful",
+      LocaleKeys.fileStored: "File Successfully Stored",
 
       // Lock File
       LocaleKeys.lockFile: "Lock File",
