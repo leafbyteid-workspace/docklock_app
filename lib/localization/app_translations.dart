@@ -26,7 +26,7 @@ class AppTranslations extends Translations {
 
       // Auth
       // Login
-      LocaleKeys.copyright: "© 2026 DocLock. Hak cipta dilindungi.",
+      LocaleKeys.copyright: "© 2027 DocLock. Hak cipta dilindungi.",
       LocaleKeys.loginDescription:
           "Keamanan data dimulai dari sini. Masuk ke akun DocLock Anda.",
       LocaleKeys.noAccountYet: "Belum Punya Akun?",
@@ -516,7 +516,7 @@ class AppTranslations extends Translations {
 
       // Auth
       // Login
-      LocaleKeys.copyright: "© 2026 DocLock. All rights reserved.",
+      LocaleKeys.copyright: "© 2027 DocLock. All rights reserved.",
       LocaleKeys.loginDescription:
           "Data security starts here. Sign in to your DocLock account.",
       LocaleKeys.noAccountYet: "Don't Have an Account?",

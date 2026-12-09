@@ -11,25 +11,19 @@ class FooterSection extends StatelessWidget {
         const SizedBox(height: 20),
         Text(
           "Privacy Policy",
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
-        Text(
-          "Version 1.0.0",
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
+        Text("Version 1.0.5", style: Theme.of(context).textTheme.bodyMedium),
         const SizedBox(height: 6),
         Text(
           "Last Updated • August 02, 2026",
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 20),
-        Text(
-          "© 2026 DocLock",
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
+        Text("© 2027 DocLock", style: Theme.of(context).textTheme.bodySmall),
         const SizedBox(height: 8),
         Text(
           "Your privacy is important to us.",

@@ -12,9 +12,7 @@ class IndexTentangAplikasiView extends GetView<IndexTentangAplikasiController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBarPengguna(
-        title: LocaleKeys.aboutApp.tr,
-      ),
+      appBar: AppBarPengguna(title: LocaleKeys.aboutApp.tr),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -23,10 +21,7 @@ class IndexTentangAplikasiView extends GetView<IndexTentangAplikasiController> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
               gradient: const LinearGradient(
-                colors: [
-                  Color(0xff2563EB),
-                  Color(0xff1E40AF),
-                ],
+                colors: [Color(0xff2563EB), Color(0xff1E40AF)],
               ),
             ),
             child: Column(
@@ -71,42 +66,27 @@ class IndexTentangAplikasiView extends GetView<IndexTentangAplikasiController> {
           const SizedBox(height: 24),
           const Text(
             "About DocLock",
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
           const Text(
             "DocLock is a local security application designed to help users protect the privacy of important files and folders. With a simple yet modern interface, users can quickly lock documents to prevent unauthorized access.",
-            style: TextStyle(
-              height: 1.6,
-              fontSize: 15,
-            ),
+            style: TextStyle(height: 1.6, fontSize: 15),
           ),
           const SizedBox(height: 24),
           const Text(
             "Purpose",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 22,
-            ),
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
           ),
           const SizedBox(height: 16),
           const Text(
             "DocLock provides a lightweight solution for adding an extra layer of protection to personal and work-related data. It enables users to keep important documents secure without requiring complicated security configurations.",
-            style: TextStyle(
-              height: 1.6,
-              fontSize: 15,
-            ),
+            style: TextStyle(height: 1.6, fontSize: 15),
           ),
           const SizedBox(height: 24),
           const Text(
             "Main Features",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 22,
-            ),
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
           ),
           const SizedBox(height: 16),
           const AppFeatureCard(
@@ -147,16 +127,10 @@ class IndexTentangAplikasiView extends GetView<IndexTentangAplikasiController> {
           const SizedBox(height: 32),
           const Text(
             "Use Cases",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 22,
-            ),
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
           ),
           const SizedBox(height: 16),
-          _item(
-            Symbols.description_rounded,
-            "Protect personal documents.",
-          ),
+          _item(Symbols.description_rounded, "Protect personal documents."),
           _item(
             Symbols.work_rounded,
             "Secure work files and project documents.",
@@ -165,17 +139,11 @@ class IndexTentangAplikasiView extends GetView<IndexTentangAplikasiController> {
             Symbols.folder_rounded,
             "Prevent unauthorized access to specific folders.",
           ),
-          _item(
-            Symbols.security_rounded,
-            "Keep sensitive data confidential.",
-          ),
+          _item(Symbols.security_rounded, "Keep sensitive data confidential."),
           const SizedBox(height: 32),
           const Text(
             "Security & Privacy",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 22,
-            ),
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
           ),
           const SizedBox(height: 16),
           Container(
@@ -187,30 +155,21 @@ class IndexTentangAplikasiView extends GetView<IndexTentangAplikasiController> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(
-                  Symbols.shield_lock_rounded,
-                  size: 34,
-                ),
+                const Icon(Symbols.shield_lock_rounded, size: 34),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Text(
                     "DocLock is a local security application. For stronger protection, users are encouraged to combine this application with encryption methods and good system security practices.",
-                    style: TextStyle(
-                      height: 1.6,
-                      color: Colors.grey.shade700,
-                    ),
+                    style: TextStyle(height: 1.6, color: Colors.grey.shade700),
                   ),
-                )
+                ),
               ],
             ),
           ),
           const SizedBox(height: 32),
           const Text(
             "Application Information",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 22,
-            ),
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
           ),
           const SizedBox(height: 16),
           const Card(
@@ -220,7 +179,7 @@ class IndexTentangAplikasiView extends GetView<IndexTentangAplikasiController> {
                 ListTile(
                   leading: Icon(Symbols.new_releases_rounded),
                   title: Text("Version"),
-                  trailing: Text("1.0.1"),
+                  trailing: Text("1.0.5"),
                 ),
                 Divider(height: 1),
                 ListTile(
@@ -238,7 +197,7 @@ class IndexTentangAplikasiView extends GetView<IndexTentangAplikasiController> {
                 ListTile(
                   leading: Icon(Symbols.copyright_rounded),
                   title: Text("Copyright"),
-                  trailing: Text("Leafbyte© 2026"),
+                  trailing: Text("Leafbyte© 2027"),
                 ),
               ],
             ),
@@ -248,10 +207,7 @@ class IndexTentangAplikasiView extends GetView<IndexTentangAplikasiController> {
             child: Text(
               "Thank you for using DocLock.\nWe are committed to helping keep your data secure.",
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.grey.shade600,
-                height: 1.6,
-              ),
+              style: TextStyle(color: Colors.grey.shade600, height: 1.6),
             ),
           ),
           const SizedBox(height: 32),
@@ -260,10 +216,7 @@ class IndexTentangAplikasiView extends GetView<IndexTentangAplikasiController> {
     );
   }
 
-  static Widget _item(
-    IconData icon,
-    String text,
-  ) {
+  static Widget _item(IconData icon, String text) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: Row(
@@ -274,10 +227,7 @@ class IndexTentangAplikasiView extends GetView<IndexTentangAplikasiController> {
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(
-                height: 1.5,
-                fontSize: 15,
-              ),
+              style: const TextStyle(height: 1.5, fontSize: 15),
             ),
           ),
         ],

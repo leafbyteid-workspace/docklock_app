@@ -203,7 +203,7 @@ class IndexProfilPenggunaView extends GetView<IndexProfilPenggunaController> {
                         SizedBox(height: Responsive.textFieldSpacing(context)),
                         Center(
                           child: Text(
-                            "Doclock\nVersi 1.0.1",
+                            "Doclock\nVersion 1.0.5",
                             textAlign: TextAlign.center,
                             style: AppTypography.footnote().copyWith(
                               fontSize: Responsive.descriptionSize(context) - 1,
